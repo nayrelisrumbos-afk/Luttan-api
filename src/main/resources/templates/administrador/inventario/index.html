@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Luttan Donuts
+  </title>
+<link href="/administrador/inventario/estilos.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Pacifico&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell admin-shell">
+<aside class="sidebar">
+<header class="sidebar__brand">
+<img alt="" src="/imagenes/luttan.jpeg"/>
+<div>
+<strong>
+       Luttan
+      </strong>
+<span>
+       Donuts
+      </span>
+</div>
+</header>
+<a class="sidebar__user" href="/administrador/perfil/index.html">
+<span class="avatar">
+      AS
+     </span>
+<span>
+<strong>
+       Aixa Sanchez
+      </strong>
+<small>
+       Administradora
+      </small>
+</span>
+</a>
+<nav aria-label="Navegación de administración" class="sidebar__nav">
+<a href="/administrador/inicio/index.html">
+      ⌂
+      <span>
+       Inicio
+      </span>
+</a>
+<a href="/administrador/ventas/index.html">
+      ▣
+      <span>
+       Ventas
+      </span>
+</a>
+<a href="/administrador/inventario/index.html">
+      □
+      <span>
+       Inventario
+      </span>
+</a>
+<a href="/administrador/productos/index.html">
+      ◉
+      <span>
+       Productos
+      </span>
+</a>
+<a href="/administrador/clientes/index.html">
+      ♙
+      <span>
+       Clientes
+      </span>
+</a>
+<a href="/administrador/empleados/index.html">
+      ♟
+      <span>
+       Empleados
+      </span>
+</a>
+<a href="/administrador/gastos/index.html">
+      $
+      <span>
+       Gastos
+      </span>
+</a>
+<a href="/administrador/caja/index.html">
+      ▤
+      <span>
+       Caja
+      </span>
+</a>
+<a href="/administrador/reportes/index.html">
+      ▥
+      <span>
+       Reportes
+      </span>
+</a>
+</nav>
+<a class="sidebar__logout" href="/administrador/inicio-sesion/index.html">
+     ⌑ Cerrar sesión
+    </a>
+</aside>
+<main class="workspace"><p class="aviso-demo">Modo de prueba: datos guardados en este navegador, sin conexión a MySQL.</p>
+<section class="page admin-page" id="inventory">
+<header class="topbar">
+<div>
+<h1>
+        Inventario
+       </h1>
+<p>
+        Control de existencias
+       </p>
+</div>
+<a class="button" href="/administrador/actualizar-inventario/index.html">
+       Actualizar inventario
+      </a>
+</header>
+<div class="page__content">
+<section class="stats-grid stats-grid--three">
+<article class="stat-card">
+<p>
+         Disponible
+        </p>
+<strong>
+         28 items
+        </strong>
+</article>
+<article class="stat-card">
+<p>
+         Stock bajo
+        </p>
+<strong>
+         6 items
+        </strong>
+</article>
+<article class="stat-card">
+<p>
+         Sin stock
+        </p>
+<strong>
+         2 items
+        </strong>
+</article>
+</section>
+<article class="panel">
+<form class="filters">
+<input placeholder="Buscar producto..." type="search"/>
+<select>
+<option>
+          Todas las categorías
+         </option>
+<option>
+          Donas
+         </option>
+<option>
+          Insumos
+         </option>
+<option>
+          Empaque
+         </option>
+</select>
+<button class="button">
+         Filtrar
+        </button>
+</form>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>
+            Producto
+           </th>
+<th>
+            Categoría
+           </th>
+<th>
+            Stock actual
+           </th>
+<th>
+            Stock mínimo
+           </th>
+<th>
+            Unidad
+           </th>
+<th>
+            Estado
+           </th>
+<th>
+            Acción
+           </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+            Dona de Fresa
+           </td>
+<td>
+            Donas
+           </td>
+<td>
+            3
+           </td>
+<td>
+            10
+           </td>
+<td>
+            unid
+           </td>
+<td>
+<span class="pill pill--amber">
+             Stock bajo
+            </span>
+</td>
+<td>
+<a class="table-link" href="/administrador/actualizar-inventario/index.html">
+             Editar
+            </a>
+</td>
+</tr>
+<tr>
+<td>
+            Dona Glaseada
+           </td>
+<td>
+            Donas
+           </td>
+<td>
+            24
+           </td>
+<td>
+            10
+           </td>
+<td>
+            unid
+           </td>
+<td>
+<span class="pill pill--green">
+             Disponible
+            </span>
+</td>
+<td>
+<a class="table-link" href="/administrador/actualizar-inventario/index.html">
+             Editar
+            </a>
+</td>
+</tr>
+<tr>
+<td>
+            Crema pastelera
+           </td>
+<td>
+            Insumos
+           </td>
+<td>
+            0.5
+           </td>
+<td>
+            2
+           </td>
+<td>
+            kg
+           </td>
+<td>
+<span class="pill pill--red">
+             Sin stock
+            </span>
+</td>
+<td>
+<a class="table-link" href="/administrador/actualizar-inventario/index.html">
+             Editar
+            </a>
+</td>
+</tr>
+<tr>
+<td>
+            Bolsas kraft
+           </td>
+<td>
+            Empaque
+           </td>
+<td>
+            0
+           </td>
+<td>
+            30
+           </td>
+<td>
+            unid
+           </td>
+<td>
+<span class="pill pill--red">
+             Sin stock
+            </span>
+</td>
+<td>
+<a class="table-link" href="/administrador/actualizar-inventario/index.html">
+             Editar
+            </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+<script defer="" src="/productos.js"></script><script defer="" src="/funciones.js"></script>
+</body>
+</html>

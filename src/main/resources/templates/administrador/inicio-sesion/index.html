@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Luttan Donuts
+  </title>
+<link href="/administrador/inicio-sesion/estilos.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Pacifico&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<main class="login-screen" id="login"><p class="aviso-demo">Modo de prueba: datos guardados en este navegador, sin conexión a MySQL.</p>
+<article class="login-card">
+<img alt="Logotipo de Luttan Donuts" class="login-card__logo" src="/imagenes/luttan.jpeg"/>
+<h1 class="brand-title">
+     Luttan Donuts
+    </h1>
+<span class="pill pill--pink">
+     Administrador
+    </span>
+<p class="login-card__subtitle">
+     Acceso exclusivo para administradores
+    </p>
+<h2>
+     Inicio de sesión
+    </h2>
+<form action="../inicio/index.html" class="form-stack">
+<label class="field">
+      Correo electrónico
+      <input placeholder="correo@luttandonuts.com" required="" type="email"/>
+</label>
+<label class="field">
+      Contraseña
+      <input placeholder="••••••••" required="" type="password"/>
+</label>
+<button class="button button--gradient" type="submit">
+      Iniciar sesión
+     </button>
+</form>
+<a class="text-link" href="/administrador/cambiar-contrasena/index.html">Cambiar contraseña</a>
+<footer class="role-switcher">
+<small>
+      ¿Ingresar con otro rol?
+     </small>
+<nav aria-label="Cambiar rol">
+<a class="button button--small" href="/administrador/inicio-sesion/index.html">
+       Administradora
+      </a>
+<a class="button button--soft button--small" href="/empleado/inicio-sesion/index.html">
+       Empleado
+      </a>
+<a class="button button--soft button--small" href="/cliente/inicio/index.html">
+       Tienda
+      </a>
+</nav>
+</footer>
+</article>
+</main>
+<script defer="" src="/productos.js"></script><script defer="" src="/funciones.js"></script>
+</body>
+</html>

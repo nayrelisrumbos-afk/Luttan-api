@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Luttan Donuts
+  </title>
+<link href="/empleado/nueva-venta/estilos.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Pacifico&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell employee-shell">
+<aside class="sidebar">
+<header class="sidebar__brand">
+<img alt="" src="/imagenes/luttan.jpeg"/>
+<div>
+<strong>
+       Luttan
+      </strong>
+<span>
+       Donuts
+      </span>
+</div>
+</header>
+<div class="sidebar__user">
+<span class="avatar avatar--amber">
+      DH
+     </span>
+<span>
+<strong>
+       Diego Herrera
+      </strong>
+<small>
+       Empleado
+      </small>
+</span>
+</div>
+<nav class="sidebar__nav">
+<a href="/empleado/inicio/index.html">
+      ⌂
+      <span>
+       Inicio
+      </span>
+</a>
+<a href="/empleado/ventas/index.html">
+      ▣
+      <span>
+       Ventas
+      </span>
+</a>
+<a href="/empleado/inventario/index.html">
+      □
+      <span>
+       Inventario
+      </span>
+</a>
+<a href="/empleado/clientes/index.html">
+      ♙
+      <span>
+       Clientes
+      </span>
+</a>
+<a href="/empleado/caja/index.html">
+      ▤
+      <span>
+       Caja
+      </span>
+</a>
+<a href="/empleado/cierre-caja/index.html">
+      ⌑
+      <span>
+       Cierre de caja
+      </span>
+</a>
+</nav>
+<a class="sidebar__logout" href="/empleado/inicio-sesion/index.html">
+     ⌑ Cerrar sesión
+    </a>
+</aside>
+<main class="workspace"><p class="aviso-demo">Modo de prueba: datos guardados en este navegador, sin conexión a MySQL.</p>
+<section class="page employee-page" id="employee-sale-new">
+<header class="topbar">
+<div>
+<h1>
+        Registrar Venta
+       </h1>
+<p>
+        Nueva venta
+       </p>
+</div>
+<a class="button button--soft" href="/empleado/ventas/index.html">
+       Volver
+      </a>
+</header>
+<div class="page__content">
+<article class="panel form-card">
+<form action="../ventas/index.html" class="form-stack" method="post">
+<label class="field">
+         Cliente
+         <select name="idCliente">
+<option>
+           María López
+          </option>
+<option>
+           Carlos Ruiz
+          </option>
+<option>
+           Cliente nuevo
+          </option>
+</select>
+</label>
+<label class="field">
+         Producto
+         <select name="idProducto">
+<option>
+           Dona Glaseada — $3,800
+          </option>
+<option>
+           Dona de Fresa — $4,500
+          </option>
+</select>
+</label>
+<div class="form-grid">
+<label class="field">
+          Cantidad
+          <input min="1" name="cantidad" step="0.01" type="number" value="5"/>
+</label>
+<label class="field">
+          Precio unitario
+          <input name="precio" readonly="" value="$3,800"/>
+</label>
+</div>
+<div class="total-box">
+<span>
+          Total a cobrar
+         </span>
+<strong>
+          $19,000
+         </strong>
+</div>
+<fieldset class="payment-method">
+<legend>
+          Método de pago
+         </legend>
+<label>
+<input checked="" name="payment" type="radio" value="Efectivo"/>
+          Efectivo
+         </label>
+<label>
+<input name="payment" type="radio" value="Tarjeta"/>
+          Tarjeta
+         </label>
+<label>
+<input name="payment" type="radio" value="Transferencia"/>
+          Transferencia
+         </label>
+</fieldset>
+<label class="field">Tipo de pedido<select name="tipo_pedido"><option>Llevar</option><option>Mesa</option><option>Domicilio</option></select></label><label class="field">Mesa<select name="idMesa"><option></option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label class="field">Dirección de entrega<input name="direccion" type="text"/></label><label class="field">Teléfono de entrega<input name="telefono" type="tel"/></label><button class="button">
+         Registrar venta
+        </button>
+</form>
+</article>
+</div>
+</section>
+</main>
+</div>
+<script defer="" src="/productos.js"></script><script defer="" src="/funciones.js"></script>
+</body>
+</html>

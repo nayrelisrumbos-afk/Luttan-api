@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Luttan Donuts
+  </title>
+<link href="/cliente/catalogo/estilos.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Pacifico&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="store-shell">
+<header class="store-header">
+<a class="store-brand" href="/cliente/inicio/index.html">
+<img alt="" src="/imagenes/luttan.jpeg"/>
+<span>
+      Luttan Donuts
+     </span>
+</a>
+<nav aria-label="Navegación de la tienda">
+<a href="/cliente/inicio/index.html">
+      Inicio
+     </a>
+<a href="/cliente/catalogo/index.html">
+      Catálogo
+     </a>
+<a href="/cliente/nosotros/index.html">
+      Nosotros
+     </a>
+<a href="/cliente/finalizar-compra/index.html">
+      Mi pedido
+      <span class="cart-count">
+       3
+      </span>
+</a>
+</nav>
+<a class="button button--soft button--small" href="/administrador/inicio-sesion/index.html">
+     Administración
+    </a>
+</header>
+<a class="button" th:href="@{/carrito}">Ver carrito</a><main class="store-page" id="store-catalog">
+<header class="catalog-hero">
+<span class="eyebrow">
+      Nuestro catálogo
+     </span>
+<h1>
+      Hay una dona para cada antojo
+     </h1>
+<p>
+      Clásicas, rellenas y especiales. Todas hechas artesanalmente.
+     </p>
+</header>
+<section class="store-section">
+<nav class="catalog-filters">
+<a class="active" data-filtro="todas" href="#catalogo">
+       Todas
+      </a>
+<a data-filtro="clasicas" href="#catalogo">
+       Clásicas
+      </a>
+<a data-filtro="rellenas" href="#catalogo">
+       Rellenas
+      </a>
+<a data-filtro="especiales" href="#catalogo">
+       Especiales
+      </a>
+<a data-filtro="cajas" href="#catalogo">
+       Cajas
+      </a>
+</nav>
+<p th:if="${mensaje != null}" th:text="${mensaje}"></p><p th:if="${productos.isEmpty()}">No hay productos registrados.</p><div class="store-product-grid store-product-grid--four"><article class="store-product" th:each="p : ${productos}"><img alt="Dona" th:if="${p.imagenUrl != null and !p.imagenUrl.isEmpty()}" th:src="${p.imagenUrl}"/><h3 th:text="${p.nombre}"></h3><p th:text="${p.descripcion}"></p><footer><strong th:text="${p.precioUnitario}"></strong><form method="post" th:action="@{/carrito/agregar}"><input type="hidden" name="id" th:value="${p.idProducto}"/><button class="button" type="submit">Agregar</button></form></footer></article></div>
+</section>
+</main>
+</div>
+
+</body>
+</html>

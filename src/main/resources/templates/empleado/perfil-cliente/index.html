@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Luttan Donuts
+  </title>
+<link href="/empleado/perfil-cliente/estilos.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Pacifico&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell employee-shell">
+<aside class="sidebar">
+<header class="sidebar__brand">
+<img alt="" src="/imagenes/luttan.jpeg"/>
+<div>
+<strong>
+       Luttan
+      </strong>
+<span>
+       Donuts
+      </span>
+</div>
+</header>
+<div class="sidebar__user">
+<span class="avatar avatar--amber">
+      DH
+     </span>
+<span>
+<strong>
+       Diego Herrera
+      </strong>
+<small>
+       Empleado
+      </small>
+</span>
+</div>
+<nav class="sidebar__nav">
+<a href="/empleado/inicio/index.html">
+      ⌂
+      <span>
+       Inicio
+      </span>
+</a>
+<a href="/empleado/ventas/index.html">
+      ▣
+      <span>
+       Ventas
+      </span>
+</a>
+<a href="/empleado/inventario/index.html">
+      □
+      <span>
+       Inventario
+      </span>
+</a>
+<a href="/empleado/clientes/index.html">
+      ♙
+      <span>
+       Clientes
+      </span>
+</a>
+<a href="/empleado/caja/index.html">
+      ▤
+      <span>
+       Caja
+      </span>
+</a>
+<a href="/empleado/cierre-caja/index.html">
+      ⌑
+      <span>
+       Cierre de caja
+      </span>
+</a>
+</nav>
+<a class="sidebar__logout" href="/empleado/inicio-sesion/index.html">
+     ⌑ Cerrar sesión
+    </a>
+</aside>
+<main class="workspace"><p class="aviso-demo">Modo de prueba: datos guardados en este navegador, sin conexión a MySQL.</p>
+<section class="page employee-page" id="employee-customer-profile">
+<header class="topbar">
+<div>
+<h1>
+        Perfil del Cliente
+       </h1>
+<p>
+        Historial de compras
+       </p>
+</div>
+<a class="button button--soft" href="/empleado/clientes/index.html">
+       Volver
+      </a>
+</header>
+<div class="page__content profile-grid">
+<article class="profile-card">
+<span class="profile-card__avatar">
+        ML
+       </span>
+<h2>
+        María López
+       </h2>
+<span class="pill pill--green">
+        Cliente activo
+       </span>
+<dl>
+<dt>
+         Correo
+        </dt>
+<dd>
+         mlopez@email.com
+        </dd>
+<dt>
+         Teléfono
+        </dt>
+<dd>
+         300-456-7890
+        </dd>
+</dl>
+</article>
+<article class="panel">
+<h2>
+        Historial de pedidos
+       </h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>
+            N° Pedido
+           </th>
+<th>
+            Fecha
+           </th>
+<th>
+            Productos
+           </th>
+<th>
+            Total
+           </th>
+<th>
+            Estado
+           </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+            #V-0047
+           </td>
+<td>
+            15/08/2026
+           </td>
+<td>
+            Dona Fresa ×3
+           </td>
+<td>
+            $85,000
+           </td>
+<td>
+<span class="pill pill--green">
+             Completado
+            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+<script defer="" src="/productos.js"></script><script defer="" src="/funciones.js"></script>
+</body>
+</html>

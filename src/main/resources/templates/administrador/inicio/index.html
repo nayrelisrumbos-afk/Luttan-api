@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>
+   Luttan Donuts
+  </title>
+<link href="/administrador/inicio/estilos.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Pacifico&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-shell admin-shell">
+<aside class="sidebar">
+<header class="sidebar__brand">
+<img alt="" src="/imagenes/luttan.jpeg"/>
+<div>
+<strong>
+       Luttan
+      </strong>
+<span>
+       Donuts
+      </span>
+</div>
+</header>
+<a class="sidebar__user" href="/administrador/perfil/index.html">
+<span class="avatar">
+      AS
+     </span>
+<span>
+<strong>
+       Aixa Sanchez
+      </strong>
+<small>
+       Administradora
+      </small>
+</span>
+</a>
+<nav aria-label="Navegación de administración" class="sidebar__nav">
+<a href="/administrador/inicio/index.html">
+      ⌂
+      <span>
+       Inicio
+      </span>
+</a>
+<a href="/administrador/ventas/index.html">
+      ▣
+      <span>
+       Ventas
+      </span>
+</a>
+<a href="/administrador/inventario/index.html">
+      □
+      <span>
+       Inventario
+      </span>
+</a>
+<a href="/administrador/productos/index.html">
+      ◉
+      <span>
+       Productos
+      </span>
+</a>
+<a href="/administrador/clientes/index.html">
+      ♙
+      <span>
+       Clientes
+      </span>
+</a>
+<a href="/administrador/empleados/index.html">
+      ♟
+      <span>
+       Empleados
+      </span>
+</a>
+<a href="/administrador/gastos/index.html">
+      $
+      <span>
+       Gastos
+      </span>
+</a>
+<a href="/administrador/caja/index.html">
+      ▤
+      <span>
+       Caja
+      </span>
+</a>
+<a href="/administrador/reportes/index.html">
+      ▥
+      <span>
+       Reportes
+      </span>
+</a>
+</nav>
+<a class="sidebar__logout" href="/administrador/inicio-sesion/index.html">
+     ⌑ Cerrar sesión
+    </a>
+</aside>
+<main class="workspace"><p class="aviso-demo">Modo de prueba: datos guardados en este navegador, sin conexión a MySQL.</p>
+<section class="page admin-page" id="dashboard">
+<header class="topbar">
+<div>
+<h1>
+        Panel de Administrador
+       </h1>
+<p>
+        Viernes, 15 de agosto de 2026
+       </p>
+</div>
+<div class="topbar__actions">
+<button class="button button--soft">
+        Hoy: 15 ago 2026
+       </button>
+<a class="icon-button" href="/administrador/perfil/index.html">
+        AS
+       </a>
+</div>
+</header>
+<div class="page__content">
+<section aria-label="Resumen del día" class="stats-grid">
+<article class="stat-card">
+<span>
+         ▣
+        </span>
+<p>
+         Ventas del día
+        </p>
+<strong>
+         $1,842,500
+        </strong>
+<small>
+         +12% vs ayer
+        </small>
+</article>
+<article class="stat-card">
+<span>
+         $
+        </span>
+<p>
+         Gastos del día
+        </p>
+<strong>
+         $380,000
+        </strong>
+<small>
+         3 registros
+        </small>
+</article>
+<article class="stat-card">
+<span>
+         ↗
+        </span>
+<p>
+         Ganancias
+        </p>
+<strong>
+         $1,462,500
+        </strong>
+<small>
+         Neto del día
+        </small>
+</article>
+<article class="stat-card">
+<span>
+         ✓
+        </span>
+<p>
+         Pedidos realizados
+        </p>
+<strong>
+         47
+        </strong>
+<small>
+         Completados hoy
+        </small>
+</article>
+</section>
+<section class="dashboard-grid">
+<article class="panel panel--wide">
+<header class="panel__header">
+<div>
+<h2>
+           Ventas de la semana
+          </h2>
+<p>
+           Semana actual
+          </p>
+</div>
+<a class="button button--soft button--small" href="/administrador/reportes/index.html">
+          Ver más
+         </a>
+</header>
+<div aria-label="Gráfico de ventas" class="bar-chart">
+<i style="--h:65%">
+</i>
+<i style="--h:80%">
+</i>
+<i style="--h:55%">
+</i>
+<i style="--h:90%">
+</i>
+<i class="active" style="--h:100%">
+</i>
+<i style="--h:75%">
+</i>
+<i style="--h:45%">
+</i>
+</div>
+<div class="chart-labels">
+<span>
+          L
+         </span>
+<span>
+          M
+         </span>
+<span>
+          X
+         </span>
+<span>
+          J
+         </span>
+<span>
+          V
+         </span>
+<span>
+          S
+         </span>
+<span>
+          D
+         </span>
+</div>
+</article>
+<article class="panel">
+<h2>
+         Por tipo de dona
+        </h2>
+<div class="donut-chart">
+<span>
+          Ventas
+          <br/>
+<small>
+           por tipo
+          </small>
+</span>
+</div>
+<ul class="legend">
+<li>
+          Clásica
+          <strong>
+           42%
+          </strong>
+</li>
+<li>
+          Rellena
+          <strong>
+           28%
+          </strong>
+</li>
+<li>
+          Glaseada
+          <strong>
+           18%
+          </strong>
+</li>
+<li>
+          Especial
+          <strong>
+           12%
+          </strong>
+</li>
+</ul>
+</article>
+<article class="panel">
+<header class="panel__header">
+<h2>
+          Pedidos del día
+         </h2>
+<a href="/administrador/ventas/index.html">
+          Ver todos
+         </a>
+</header>
+<ul class="activity-list">
+<li>
+<span>
+<b>
+            #V-0047
+           </b>
+           María López
+          </span>
+<strong>
+           $85,000
+           <em class="pill pill--green">
+            Completado
+           </em>
+</strong>
+</li>
+<li>
+<span>
+<b>
+            #V-0046
+           </b>
+           Carlos Ruiz
+          </span>
+<strong>
+           $42,000
+           <em class="pill pill--amber">
+            En proceso
+           </em>
+</strong>
+</li>
+<li>
+<span>
+<b>
+            #V-0045
+           </b>
+           Sofía Reyes
+          </span>
+<strong>
+           $128,000
+           <em class="pill pill--green">
+            Completado
+           </em>
+</strong>
+</li>
+</ul>
+</article>
+<article class="panel">
+<header class="panel__header">
+<h2>
+          Poco stock
+         </h2>
+<a href="/administrador/inventario/index.html">
+          Ver inventario
+         </a>
+</header>
+<ul class="activity-list">
+<li>
+<span>
+<b>
+            Dona de Fresa
+           </b>
+           Clásica
+          </span>
+<em class="pill pill--amber">
+           3 / mín. 10
+          </em>
+</li>
+<li>
+<span>
+<b>
+            Dona de Chocolate
+           </b>
+           Clásica
+          </span>
+<em class="pill pill--amber">
+           5 / mín. 10
+          </em>
+</li>
+<li>
+<span>
+<b>
+            Crema pastelera
+           </b>
+           Insumo
+          </span>
+<em class="pill pill--red">
+           0.5 / mín. 2
+          </em>
+</li>
+</ul>
+</article>
+</section>
+</div>
+</section>
+</main>
+</div>
+<script defer="" src="/productos.js"></script><script defer="" src="/funciones.js"></script>
+</body>
+</html>
