@@ -1,221 +1,474 @@
-const productosIniciales = [
-    {
-        "idProducto": "demo-1",
-        "nombre": "Dona de Fresa",
-        "descripcion": "",
-        "idCategoria": "Clásicas",
-        "imagen_url": "https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 4500,
-        "stock": 3,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-2",
-        "nombre": "Dona de Chocolate",
-        "descripcion": "",
-        "idCategoria": "Clásicas",
-        "imagen_url": "https://images.unsplash.com/photo-1562945431-ce2b63d5a7fe?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 4500,
-        "stock": 5,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-3",
-        "nombre": "Dona Glaseada",
-        "descripcion": "",
-        "idCategoria": "Clásicas",
-        "imagen_url": "https://images.unsplash.com/photo-1570727624862-3008fe67a6be?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 3800,
-        "stock": 24,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-4",
-        "nombre": "Caja Surtida x6",
-        "descripcion": "",
-        "idCategoria": "Cajas",
-        "imagen_url": "https://images.unsplash.com/photo-1514517521153-1be72277b32f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 26000,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-5",
-        "nombre": "Dona de Arequipe",
-        "descripcion": "",
-        "idCategoria": "Rellenas",
-        "imagen_url": "https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 5500,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-6",
-        "nombre": "Dona de Crema Pastelera",
-        "descripcion": "",
-        "idCategoria": "Rellenas",
-        "imagen_url": "https://images.unsplash.com/photo-1570727624862-3008fe67a6be?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 5500,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-7",
-        "nombre": "Dona de Frutos Rojos",
-        "descripcion": "",
-        "idCategoria": "Rellenas",
-        "imagen_url": "https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 5800,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-8",
-        "nombre": "Dona de Oreo",
-        "descripcion": "",
-        "idCategoria": "Especiales",
-        "imagen_url": "https://images.unsplash.com/photo-1562945431-ce2b63d5a7fe?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 6500,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-9",
-        "nombre": "Dona de Chocofresa",
-        "descripcion": "",
-        "idCategoria": "Especiales",
-        "imagen_url": "https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 6500,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-10",
-        "nombre": "Dona de Confeti",
-        "descripcion": "",
-        "idCategoria": "Especiales",
-        "imagen_url": "https://images.unsplash.com/photo-1514517521153-1be72277b32f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 6200,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-11",
-        "nombre": "Caja Surtida x12",
-        "descripcion": "",
-        "idCategoria": "Cajas",
-        "imagen_url": "https://images.unsplash.com/photo-1514517521153-1be72277b32f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 49000,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-12",
-        "nombre": "Caja de Clásicas x6",
-        "descripcion": "",
-        "idCategoria": "Cajas",
-        "imagen_url": "https://images.unsplash.com/photo-1514517521153-1be72277b32f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 24000,
-        "stock": 12,
-        "stock_minimo": 3,
-        "estado": "Disponible",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    },
-    {
-        "idProducto": "demo-13",
-        "nombre": "Dona de Arándano",
-        "descripcion": "",
-        "idCategoria": "Especiales",
-        "imagen_url": "https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=600",
-        "precio_unitario": 5200,
-        "stock": 0,
-        "stock_minimo": 3,
-        "estado": "Inactivo",
-        "precio_caja": "",
-        "unidades_por_caja": ""
-    }
-];
-// Una sola lista de productos para administración, inventario y tienda.
+/* Conexión frontend-backend (MySQL) para catálogo, productos, inventario y carrito. */
 (() => {
-    const ruta = location.pathname.split('/').filter(Boolean), pagina = ruta.at(-2), rol = ruta.at(-3);
-    const clave = 'luttan_productos_v2', datos = 'luttan_datos_v1';
-    const leer = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
-    const guardar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-    if (!localStorage.getItem('luttan_catalogo_unificado')) {
-        guardar(clave, [...productosIniciales, ...leer(clave, [])]); guardar('luttan_catalogo_unificado', true);
+    'use strict';
+
+    const ruta = location.pathname.split('/').filter(Boolean);
+    const pagina = ruta.at(-2) || 'principal';
+    const rol = ruta.at(-3) || 'principal';
+
+    const dinero = n => '$' + Number(n || 0).toLocaleString('es-CO');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const normalizar = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const imagen = p => /^https?:\/\//i.test(p?.imagenUrl || '') ? p.imagenUrl : '/imagenes/luttan.jpeg';
+
+    async function api(url, opciones = {}) {
+        const resp = await fetch(url, {
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json', ...(opciones.headers || {}) },
+            ...opciones
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+            throw new Error(data.error || 'Error de comunicación con el servidor');
+        }
+        return data;
     }
-    const productos = () => leer(clave, []), buscar = id => productos().find(p => p.idProducto === id);
-    const dinero = n => '$' + Number(n).toLocaleString('es-CO');
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const imagen = p => /^https?:\/\//i.test(p.imagen_url || '') ? p.imagen_url : '../../imagenes/luttan.jpeg';
-    const disponible = p => p && p.estado !== 'Inactivo' && p.stock > 0;
-    const estado = p => p.estado === 'Inactivo' ? 'Inactivo' : p.stock > 0 ? 'Disponible' : 'Agotado';
-    const actualizar = p => guardar(clave, productos().map(x => x.idProducto === p.idProducto ? p : x));
-    const form = document.querySelector('form:not(.filters)');
-    const id = new URLSearchParams(location.search).get('id');
-    const carrito = () => leer(datos, {}).carrito || [];
-    function guardarCarrito(c) { guardar(datos, { ...leer(datos, {}), carrito: c }); contador(); }
-    function contador() { document.querySelectorAll('.cart-count').forEach(x => x.textContent = carrito().reduce((s, p) => s + Number(p.cantidad), 0)); }
-    function agregar(id, n) { const p = buscar(id), c = carrito(), a = c.find(x => x.idProducto === id); if (!disponible(p) || !Number.isInteger(n) || n < 1 || (a?.cantidad || 0) + n > p.stock) { alert('No hay suficientes existencias.'); return false; } if (a) a.cantidad += n; else c.push({ idProducto: id, cantidad: n }); guardarCarrito(c); return true; }
-    function render() {
-        contador();
-        if (pagina === 'productos') {
-            const grid = document.querySelector('.product-grid'); if (!grid) return; const q = document.querySelector('input[type=search]')?.value.toLowerCase() || '';
-            grid.innerHTML = productos().filter(p => p.nombre.toLowerCase().includes(q)).map(p => `<article class="product-card"><div class="product-card__image"><img src="${esc(imagen(p))}" alt="${esc(p.nombre)}" style="width:100%;height:100%;object-fit:cover"></div><div class="product-card__body"><span class="pill ${disponible(p) ? 'pill--green' : 'pill--red'}">${estado(p)}</span><h2>${esc(p.nombre)}</h2><p>${esc(p.idCategoria)}</p><strong>${dinero(p.precio_unitario)}</strong><small>Stock: ${p.stock}</small><footer><a class="button button--soft button--small" href="../nuevo-producto/index.html?id=${encodeURIComponent(p.idProducto)}">Editar</a><button class="button button--small" data-estado="${esc(p.idProducto)}">${p.estado === 'Inactivo' ? 'Activar' : 'Desactivar'}</button></footer></div></article>`).join('');
-            grid.querySelectorAll('[data-estado]').forEach(b => b.onclick = () => { const p = buscar(b.dataset.estado); p.estado = p.estado === 'Inactivo' ? (p.stock ? 'Disponible' : 'Agotado') : 'Inactivo'; actualizar(p); render(); });
+
+    // Migración única e idempotente de registros previos guardados en localStorage hacia MySQL.
+    async function migrarLocalStorageSiExiste() {
+        if (localStorage.getItem('luttan_migrado_mysql')) return;
+        let productos = [];
+        let datos = {};
+        try { productos = JSON.parse(localStorage.getItem('luttan_productos_v2') || '[]'); } catch {}
+        try { datos = JSON.parse(localStorage.getItem('luttan_datos_v1') || '{}'); } catch {}
+
+        const tieneExtras = (Array.isArray(productos) && productos.some(p => !String(p.idProducto || '').startsWith('demo-')))
+            || (datos && Array.isArray(datos.clientes) && datos.clientes.length > 0);
+        if (tieneExtras) {
+            try {
+                await api('/api/migracion/localstorage', {
+                    method: 'POST',
+                    body: JSON.stringify({ productos, datos })
+                });
+            } catch {
+                return;
+            }
         }
-        if (rol === 'cliente' && ['inicio', 'catalogo'].includes(pagina)) {
-            const grid = document.querySelector('.store-product-grid'); if (!grid) return; const filtro = document.querySelector('.catalog-filters .active')?.dataset.filtro || 'todas'; const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-            let lista = productos().filter(p => p.estado !== 'Inactivo' && (filtro === 'todas' || normal(p.idCategoria) === filtro)); if (pagina === 'inicio') lista = lista.filter(disponible).slice(0, 3);
-            grid.innerHTML = lista.map(p => `<article class="store-product"><a href="../detalle-producto/index.html?id=${encodeURIComponent(p.idProducto)}"><img src="${esc(imagen(p))}" alt="${esc(p.nombre)}"></a><h3>${esc(p.nombre)}</h3><p>${esc(p.idCategoria)} · ${p.stock} disponibles</p><footer><strong>${dinero(p.precio_unitario)}</strong>${disponible(p) ? `<a href="../finalizar-compra/index.html" data-agregar="${esc(p.idProducto)}">Agregar +</a>` : '<span>Agotado</span>'}</footer></article>`).join('') || '<p>No hay productos en esta categoría.</p>';
-            grid.querySelectorAll('[data-agregar]').forEach(a => a.onclick = e => { e.preventDefault(); if (agregar(a.dataset.agregar, 1)) alert('Producto agregado al pedido.'); });
-        }
-        if (pagina === 'inventario') { const t = document.querySelector('tbody'); if (t) { t.innerHTML = ''; productos().forEach(p => { const r = t.insertRow();[p.nombre, p.idCategoria, p.stock, p.stock_minimo, 'Unidad', estado(p), '—'].forEach(v => r.insertCell().textContent = v); }); } }
-        if (pagina === 'finalizar-compra') {
-            const c = carrito(), lista = document.querySelector('.order-summary ul'), resumen = document.querySelector('.order-summary dl'); let total = 0, valido = c.length > 0;
-            lista.innerHTML = c.map((a, i) => { const p = buscar(a.idProducto); const ok = disponible(p) && a.cantidad <= p.stock; valido = valido && ok; const subtotal = ok ? p.precio_unitario * a.cantidad : 0; total += subtotal; return `<li><span><strong>${esc(p?.nombre || a.nombre || 'Producto anterior')}</strong><small>${ok ? dinero(p.precio_unitario) : 'No disponible o stock insuficiente'}</small><label>Cantidad <input data-cantidad="${i}" type="number" min="1" max="${p?.stock || 1}" value="${a.cantidad}" style="width:65px"></label><button type="button" data-quitar="${i}">Quitar</button></span><b>${dinero(subtotal)}</b></li>`; }).join('') || '<li>Tu pedido está vacío.</li>';
-            const envio = c.length && form.elements.tipo_pedido.value === 'Domicilio' ? 3500 : 0; resumen.innerHTML = `<dt>Subtotal</dt><dd>${dinero(total)}</dd><dt>Envío</dt><dd>${dinero(envio)}</dd><dt>Total</dt><dd>${dinero(total + envio)}</dd>`;
-            const b = form.querySelector('button[type=submit]'); b.disabled = !valido; b.textContent = 'Confirmar pedido · ' + dinero(total + envio);
-            lista.querySelectorAll('[data-quitar]').forEach(b => b.onclick = () => { c.splice(Number(b.dataset.quitar), 1); guardarCarrito(c); render(); }); lista.querySelectorAll('[data-cantidad]').forEach(x => x.onchange = () => { const a = c[Number(x.dataset.cantidad)], p = buscar(a.idProducto), n = Number(x.value); if (!disponible(p) || !Number.isInteger(n) || n < 1 || n > p.stock) alert('Cantidad no disponible'); else { a.cantidad = n; guardarCarrito(c); } render(); });
+        localStorage.setItem('luttan_migrado_mysql', '1');
+    }
+
+    function actualizarAvisoConexion() {
+        document.querySelectorAll('.aviso-demo').forEach(el => {
+            el.textContent = 'Conectado a MySQL · Datos persistentes en base de datos.';
+        });
+    }
+
+    async function actualizarContadorCarrito() {
+        const contadores = document.querySelectorAll('.cart-count');
+        if (!contadores.length) return;
+        try {
+            const carrito = await api('/api/carrito');
+            contadores.forEach(c => { c.textContent = carrito.totalItems ?? 0; });
+        } catch {
+            // Silencioso si no aplica en la pantalla actual
         }
     }
-    if (pagina === 'nuevo-producto' && form) { const p = buscar(id); if (p) { document.querySelector('h1').textContent = 'Editar producto'; Object.entries(p).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; }); } form.onsubmit = e => { e.preventDefault(); if (!form.reportValidity()) return; const p = Object.fromEntries(new FormData(form)); if (!p.nombre.trim() || Boolean(p.precio_caja) !== Boolean(p.unidades_por_caja)) { alert('Revisa el nombre y los datos de caja.'); return; } p.idProducto = id || crypto.randomUUID(); for (const k of ['stock', 'stock_minimo', 'precio_unitario']) p[k] = Number(p[k]); p.estado = estado(p); guardar(clave, [...productos().filter(x => x.idProducto !== p.idProducto), p]); location.href = form.action; }; }
-    if (pagina === 'actualizar-inventario' && form) { const sel = form.elements.idProducto; sel.replaceChildren(...productos().map(p => new Option(p.nombre, p.idProducto))); form.onsubmit = e => { e.preventDefault(); const p = buscar(sel.value), n = Number(form.elements.cantidad.value), tipo = form.elements.tipo.value; if (!p || !Number.isInteger(n) || n < 0 || (!n && tipo !== 'Ajuste')) return alert('Cantidad inválida'); const stock = tipo === 'Ajuste' ? n : p.stock + (tipo === 'Entrada' ? n : -n); if (stock < 0) return alert('Stock insuficiente'); p.stock = stock; p.estado = estado(p); actualizar(p); const m = leer('luttan_movimientos', []); m.push({ idProducto: p.idProducto, tipo, cantidad: n, fecha: new Date().toISOString() }); guardar('luttan_movimientos', m); location.href = form.action; }; }
-    if (pagina === 'detalle-producto') { const p = buscar(id), info = document.querySelector('.product-detail__info'); if (!p || p.estado === 'Inactivo') { info.textContent = 'Producto no disponible.'; } else { document.querySelector('.product-detail__gallery img').src = imagen(p); info.querySelector('h1').textContent = p.nombre; info.querySelector('.eyebrow').textContent = p.idCategoria; info.querySelector('.product-price').textContent = dinero(p.precio_unitario); info.querySelector('p').textContent = p.descripcion || 'Consulta nuestras donas.'; info.querySelector('.product-rating')?.remove(); info.querySelector('ul')?.remove(); info.querySelector(':scope > small')?.remove(); const n = form.querySelector('input'); n.step = 1; n.max = p.stock; n.required = true; form.querySelector('button').disabled = !disponible(p); form.onsubmit = e => { e.preventDefault(); if (agregar(id, Number(n.value))) location.href = form.action; }; } }
-    if (pagina === 'finalizar-compra') { const tipo = form.elements.tipo_pedido; function campos() { for (const [k, activo] of [['idMesa', tipo.value === 'Mesa'], ['direccion', tipo.value === 'Domicilio']]) { const x = form.elements[k]; x.disabled = !activo; x.required = activo; x.closest('label').hidden = !activo; } render(); } tipo.onchange = campos; campos(); form.onsubmit = e => { e.preventDefault(); if (!form.reportValidity()) return; const c = carrito(), ps = productos(); if (!c.length || c.some(a => { const p = ps.find(x => x.idProducto === a.idProducto); return !disponible(p) || !Number.isInteger(a.cantidad) || a.cantidad < 1 || a.cantidad > p.stock; })) { alert('Revisa las existencias'); render(); return; } const lineas = c.map(a => { const p = ps.find(x => x.idProducto === a.idProducto); p.stock -= a.cantidad; p.estado = estado(p); return { ...a, nombre: p.nombre, precio: p.precio_unitario }; }); const d = leer(datos, {}); (d.pedidos ||= []).push({ cliente: Object.fromEntries(new FormData(form)), productos: lineas, total: lineas.reduce((s, a) => s + a.precio * a.cantidad, tipo.value === 'Domicilio' ? 3500 : 0), fechaRegistro: new Date().toISOString() }); d.carrito = []; guardar(clave, ps); guardar(datos, d); alert('Pedido de prueba registrado.'); location.href = form.action; }; }
-    document.querySelector('form.filters')?.addEventListener('submit', e => { e.preventDefault(); render(); }); document.querySelector('input[type=search]')?.addEventListener('input', render); document.querySelectorAll('.catalog-filters a').forEach(a => a.onclick = e => { e.preventDefault(); document.querySelectorAll('.catalog-filters a').forEach(x => x.classList.remove('active')); a.classList.add('active'); render(); }); window.addEventListener('storage', render); window.addEventListener('pageshow', render); render();
+
+    async function agregarAlCarrito(idProducto, cantidad) {
+        try {
+            const carrito = await api('/api/carrito/agregar', {
+                method: 'POST',
+                body: JSON.stringify({ idProducto: Number(idProducto), cantidad: Number(cantidad || 1) })
+            });
+            document.querySelectorAll('.cart-count').forEach(c => { c.textContent = carrito.totalItems ?? 0; });
+            return true;
+        } catch (err) {
+            alert(err.message);
+            return false;
+        }
+    }
+
+    // 1. Administración de productos (/administrador/productos/index.html)
+    async function cargarProductosAdmin() {
+        const grid = document.querySelector('.product-grid');
+        if (!grid) return;
+        const inputBuscar = document.querySelector('input[type="search"]');
+        let lista = await api('/api/productos');
+
+        const pintar = () => {
+            const q = normalizar(inputBuscar?.value || '');
+            const filtrados = lista.filter(p => normalizar(p.nombre).includes(q));
+            grid.innerHTML = filtrados.map(p => {
+                const activo = p.estadoEnum !== 'INACTIVO';
+                const disponible = Boolean(p.disponible);
+                const pillClass = !activo ? 'pill--red' : disponible ? 'pill--green' : 'pill--amber';
+                return `<article class="product-card">
+                    <div class="product-card__image" style="overflow:hidden"><img src="${esc(imagen(p))}" alt="${esc(p.nombre)}" style="width:100%;height:120px;max-height:120px;object-fit:cover;display:block"></div>
+                    <div class="product-card__body">
+                        <span class="pill ${pillClass}">${esc(p.estado)}</span>
+                        <h2>${esc(p.nombre)}</h2>
+                        <p>${esc(p.categoriaNombre || p.descripcion || '')}</p>
+                        <strong>${dinero(p.precioUnitario)}</strong>
+                        <small>Stock: ${p.stock}</small>
+                        <footer>
+                            <a class="button button--soft button--small" href="/administrador/nuevo-producto/index.html?id=${encodeURIComponent(p.idProducto)}">Editar</a>
+                            <button type="button" class="button ${activo ? 'button--danger' : 'button--success'} button--small" data-estado="${p.idProducto}">${activo ? 'Desactivar' : 'Activar'}</button>
+                        </footer>
+                    </div>
+                </article>`;
+            }).join('') || '<p>No hay productos registrados.</p>';
+
+            grid.querySelectorAll('[data-estado]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    try {
+                        const actualizado = await api(`/api/productos/${btn.dataset.estado}/estado`, { method: 'PATCH' });
+                        lista = lista.map(x => x.idProducto === actualizado.idProducto ? actualizado : x);
+                        pintar();
+                    } catch (err) {
+                        alert(err.message);
+                    }
+                });
+            });
+        };
+
+        inputBuscar?.addEventListener('input', pintar);
+        document.querySelector('form.filters')?.addEventListener('submit', e => { e.preventDefault(); pintar(); });
+        pintar();
+    }
+
+    // 2. Tienda cliente: inicio y catálogo
+    async function cargarTiendaCliente() {
+        const grid = document.querySelector('.store-product-grid');
+        if (!grid) return;
+        const lista = await api('/api/productos?disponibles=true');
+
+        const pintar = () => {
+            const filtro = document.querySelector('.catalog-filters .active')?.dataset.filtro || 'todas';
+            let filtrados = lista.filter(p => filtro === 'todas' || normalizar(p.categoriaNombre) === filtro);
+            if (pagina === 'inicio') {
+                filtrados = filtrados.slice(0, 3);
+            }
+            grid.innerHTML = filtrados.map(p => `
+                <article class="store-product" data-categoria="${esc(normalizar(p.categoriaNombre))}">
+                    <a href="/cliente/detalle-producto/index.html?id=${encodeURIComponent(p.idProducto)}">
+                        <img src="${esc(imagen(p))}" alt="${esc(p.nombre)}">
+                    </a>
+                    <h3>${esc(p.nombre)}</h3>
+                    <p>${esc(p.categoriaNombre)} · ${p.stock} disponibles</p>
+                    <footer>
+                        <strong>${dinero(p.precioUnitario)}</strong>
+                        <a href="/cliente/finalizar-compra/index.html" data-agregar="${p.idProducto}">Agregar +</a>
+                    </footer>
+                </article>
+            `).join('') || '<p>No hay productos en esta categoría.</p>';
+
+            grid.querySelectorAll('[data-agregar]').forEach(a => {
+                a.addEventListener('click', async e => {
+                    e.preventDefault();
+                    if (await agregarAlCarrito(a.dataset.agregar, 1)) {
+                        alert('Producto agregado al pedido.');
+                    }
+                });
+            });
+        };
+
+        document.querySelectorAll('.catalog-filters a').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelectorAll('.catalog-filters a').forEach(x => x.classList.remove('active'));
+                a.classList.add('active');
+                pintar();
+            });
+        });
+
+        pintar();
+    }
+
+    // 3. Detalle de producto (/cliente/detalle-producto/index.html)
+    async function cargarDetalleProducto() {
+        const info = document.querySelector('.product-detail__info');
+        if (!info) return;
+        const params = new URLSearchParams(location.search);
+        let id = params.get('id');
+        let producto = null;
+
+        try {
+            if (id) {
+                producto = await api(`/api/productos/${encodeURIComponent(id)}`);
+            } else {
+                const disponibles = await api('/api/productos?disponibles=true');
+                producto = disponibles[0] || null;
+                id = producto?.idProducto;
+            }
+        } catch {
+            producto = null;
+        }
+
+        if (!producto || producto.estadoEnum === 'INACTIVO') {
+            info.textContent = 'Producto no disponible.';
+            return;
+        }
+
+        const imgEl = document.querySelector('.product-detail__gallery img');
+        if (imgEl) {
+            imgEl.src = imagen(producto);
+            imgEl.alt = producto.nombre;
+        }
+        info.querySelector('h1').textContent = producto.nombre;
+        info.querySelector('.eyebrow').textContent = producto.categoriaNombre || 'Colección';
+        info.querySelector('.product-price').textContent = dinero(producto.precioUnitario);
+        const descEl = info.querySelector(':scope > p');
+        if (descEl) descEl.textContent = producto.descripcion || 'Dona artesanal preparada fresca cada mañana.';
+        info.querySelector('.product-rating')?.remove();
+        info.querySelector('ul')?.remove();
+        info.querySelector(':scope > small')?.remove();
+
+        const form = info.querySelector('form');
+        if (!form) return;
+        const inputCant = form.querySelector('input[type="number"]');
+        if (inputCant) {
+            inputCant.step = '1';
+            inputCant.min = '1';
+            inputCant.max = String(Math.max(1, producto.stock));
+            inputCant.required = true;
+        }
+        const btn = form.querySelector('button');
+        if (btn) btn.disabled = !producto.disponible;
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            const cantidad = Number(inputCant?.value || 1);
+            if (await agregarAlCarrito(producto.idProducto, cantidad)) {
+                location.href = form.action;
+            }
+        });
+    }
+
+    // 4. Finalizar compra (/cliente/finalizar-compra/index.html)
+    async function cargarCheckout() {
+        const form = document.querySelector('.checkout-form');
+        const lista = document.querySelector('.order-summary ul');
+        const resumen = document.querySelector('.order-summary dl');
+        if (!form || !lista || !resumen) return;
+
+        try {
+            const mesas = await api('/api/mesas');
+            const selMesa = form.elements.idMesa;
+            if (selMesa && Array.isArray(mesas) && mesas.length) {
+                selMesa.innerHTML = '<option value=""></option>' + mesas.map(m =>
+                    `<option value="${m.idMesa}">Mesa ${m.numero} (${m.estado})</option>`
+                ).join('');
+            }
+        } catch {}
+
+        const tipoSelect = form.elements.tipo_pedido;
+
+        const renderCarrito = async () => {
+            const carrito = await api('/api/carrito');
+            const items = carrito.items || [];
+            document.querySelectorAll('.cart-count').forEach(c => { c.textContent = carrito.totalItems ?? 0; });
+
+            const valido = items.length > 0 && items.every(i => i.disponible);
+            lista.innerHTML = items.map(item => `
+                <li>
+                    <img src="${esc(imagen(item))}" alt="${esc(item.nombre)}">
+                    <span>
+                        <strong>${esc(item.nombre)}</strong>
+                        <small>${item.disponible ? dinero(item.precioUnitario) : 'Sin existencias suficientes'}</small>
+                        <label>Cantidad <input data-cantidad="${item.idProducto}" type="number" min="1" max="${Math.max(1, item.stock)}" value="${item.cantidad}" style="width:65px"></label>
+                        <button type="button" class="button button--soft button--small" data-quitar="${item.idProducto}">Quitar</button>
+                    </span>
+                    <b>${dinero(item.subtotal)}</b>
+                </li>
+            `).join('') || '<li>Tu pedido está vacío.</li>';
+
+            const subtotal = Number(carrito.subtotal || 0);
+            const envio = items.length && tipoSelect.value === 'Domicilio' ? 3500 : 0;
+            const total = subtotal + envio;
+
+            resumen.innerHTML = `<dt>Subtotal</dt><dd>${dinero(subtotal)}</dd><dt>Envío</dt><dd>${dinero(envio)}</dd><dt class="order-total">Total</dt><dd class="order-total">${dinero(total)}</dd>`;
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn) {
+                btn.disabled = !valido;
+                btn.textContent = 'Confirmar pedido · ' + dinero(total);
+            }
+
+            lista.querySelectorAll('[data-quitar]').forEach(b => {
+                b.addEventListener('click', async () => {
+                    await api(`/api/carrito/item/${b.dataset.quitar}`, { method: 'DELETE' });
+                    await renderCarrito();
+                });
+            });
+
+            lista.querySelectorAll('[data-cantidad]').forEach(inp => {
+                inp.addEventListener('change', async () => {
+                    try {
+                        await api('/api/carrito/actualizar', {
+                            method: 'PUT',
+                            body: JSON.stringify({
+                                idProducto: Number(inp.dataset.cantidad),
+                                cantidad: Number(inp.value)
+                            })
+                        });
+                    } catch (err) {
+                        alert(err.message);
+                    }
+                    await renderCarrito();
+                });
+            });
+        };
+
+        const actualizarCamposEntrega = () => {
+            const esMesa = tipoSelect.value === 'Mesa';
+            const esDomicilio = tipoSelect.value === 'Domicilio';
+            for (const [k, activo] of [['idMesa', esMesa], ['direccion', esDomicilio]]) {
+                const el = form.elements[k];
+                if (!el) continue;
+                el.disabled = !activo;
+                el.required = activo;
+                const label = el.closest('label');
+                if (label) label.hidden = !activo;
+            }
+            const refEl = form.elements.referencia_direccion;
+            if (refEl) {
+                refEl.disabled = !esDomicilio;
+                const label = refEl.closest('label');
+                if (label) label.hidden = !esDomicilio;
+            }
+        };
+
+        tipoSelect.addEventListener('change', async () => {
+            actualizarCamposEntrega();
+            await renderCarrito();
+        });
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!form.reportValidity()) return;
+            const metodo = form.querySelector('input[name="store-payment"]:checked')?.value || 'Pago contra entrega';
+            try {
+                const res = await api('/api/pedidos/checkout', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        tipo_pedido: tipoSelect.value,
+                        nombre: form.elements.nombre?.value || '',
+                        telefono: form.elements.telefono?.value || '',
+                        direccion: form.elements.direccion?.value || '',
+                        referencia_direccion: form.elements.referencia_direccion?.value || '',
+                        idMesa: form.elements.idMesa?.value || null,
+                        metodo_pago: metodo
+                    })
+                });
+                alert(`Pedido #${res.idPedido} registrado correctamente en MySQL.`);
+                location.href = form.action;
+            } catch (err) {
+                alert(err.message);
+                await renderCarrito();
+            }
+        });
+
+        actualizarCamposEntrega();
+        await renderCarrito();
+    }
+
+    // 5. Inventario (/administrador/inventario y /empleado/inventario)
+    async function cargarInventario() {
+        const tbody = document.querySelector('table tbody');
+        if (!tbody) return;
+        const datos = await api('/api/inventario');
+        const stats = document.querySelectorAll('.stats-grid .stat-card strong');
+        if (stats.length >= 3) {
+            stats[0].textContent = `${datos.disponibles} items`;
+            stats[1].textContent = `${datos.stockBajo} items`;
+            stats[2].textContent = `${datos.sinStock} items`;
+        }
+
+        const esEmpleado = rol === 'empleado';
+        const formFiltros = document.querySelector('form.filters');
+        const inputBuscar = formFiltros?.querySelector('input[type="search"]');
+        const selectCat = formFiltros?.querySelector('select');
+
+        const pintar = () => {
+            const q = normalizar(inputBuscar?.value || '');
+            const catSel = normalizar(selectCat?.value || '');
+            const items = (datos.items || []).filter(item => {
+                const matchText = normalizar(item.nombre).includes(q) || normalizar(item.categoria).includes(q);
+                const matchCat = !catSel || catSel.startsWith('todas')
+                    || normalizar(item.categoria).includes(catSel)
+                    || (catSel === 'donas' && item.tipoItem === 'producto');
+                return matchText && matchCat;
+            });
+
+            tbody.innerHTML = items.map(item => {
+                const pill = item.estado === 'Disponible' ? 'pill--green'
+                    : item.estado === 'Stock bajo' ? 'pill--amber' : 'pill--red';
+                if (esEmpleado) {
+                    return `<tr>
+                        <td>${esc(item.nombre)}</td>
+                        <td>${esc(item.categoria)}</td>
+                        <td>${esc(item.stock)} ${esc(item.unidad)}</td>
+                        <td>${esc(item.stockMinimo)} ${esc(item.unidad)}</td>
+                        <td><span class="pill ${pill}">${esc(item.estado)}</span></td>
+                    </tr>`;
+                }
+                return `<tr>
+                    <td>${esc(item.nombre)}</td>
+                    <td>${esc(item.categoria)}</td>
+                    <td>${esc(item.stock)}</td>
+                    <td>${esc(item.stockMinimo)}</td>
+                    <td>${esc(item.unidad)}</td>
+                    <td><span class="pill ${pill}">${esc(item.estado)}</span></td>
+                    <td><a class="table-link" href="/administrador/actualizar-inventario/index.html?id=${encodeURIComponent(item.clave)}">Editar</a></td>
+                </tr>`;
+            }).join('') || '<tr><td colspan="7">No hay registros en inventario.</td></tr>';
+        };
+
+        formFiltros?.addEventListener('submit', e => { e.preventDefault(); pintar(); });
+        inputBuscar?.addEventListener('input', pintar);
+        selectCat?.addEventListener('change', pintar);
+        pintar();
+    }
+
+    // 6. Actualizar inventario (/administrador/actualizar-inventario/index.html)
+    async function cargarActualizarInventario() {
+        const form = document.querySelector('form:not(.filters)');
+        if (!form) return;
+        const sel = form.elements.idProducto;
+        const datos = await api('/api/inventario');
+        const items = datos.items || [];
+        sel.replaceChildren(...items.map(i => new Option(`${i.nombre} (${i.stock} ${i.unidad})`, i.clave)));
+
+        const idParam = new URLSearchParams(location.search).get('id');
+        if (idParam) {
+            sel.value = idParam;
+        }
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!form.reportValidity()) return;
+            try {
+                await api('/api/inventario/movimiento', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        idProducto: sel.value,
+                        tipo: form.elements.tipo.value,
+                        cantidad: Number(form.elements.cantidad.value),
+                        observaciones: form.elements.observaciones?.value || ''
+                    })
+                });
+                location.href = form.action;
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        actualizarAvisoConexion();
+        await migrarLocalStorageSiExiste();
+        await actualizarContadorCarrito();
+
+        try {
+            if (pagina === 'productos') await cargarProductosAdmin();
+            if (rol === 'cliente' && (pagina === 'inicio' || pagina === 'catalogo')) await cargarTiendaCliente();
+            if (pagina === 'detalle-producto') await cargarDetalleProducto();
+            if (pagina === 'finalizar-compra') await cargarCheckout();
+            if (pagina === 'inventario') await cargarInventario();
+            if (pagina === 'actualizar-inventario') await cargarActualizarInventario();
+        } catch (err) {
+            console.error('Error inicializando vista:', err);
+        }
+    });
 })();

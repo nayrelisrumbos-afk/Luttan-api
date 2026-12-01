@@ -1,10 +1,12 @@
 package com.sena.luttandonuts.service;
 
-import com.sena.luttandonuts.model.*;
-import com.sena.luttandonuts.repository.*;
-import com.sena.luttandonuts.exception.*;
+import com.sena.luttandonuts.exception.OperacionException;
+import com.sena.luttandonuts.model.Producto;
+import com.sena.luttandonuts.model.ProductoEstadoEnum;
+import com.sena.luttandonuts.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -24,8 +26,25 @@ public class ProductoService {
 		buscar(id).setEstado(ProductoEstadoEnum.INACTIVO);
 	}
 
+	@Transactional
+	public Producto alternarEstado(Integer id) {
+		Producto producto = buscar(id);
+		if (producto.getEstado() == ProductoEstadoEnum.INACTIVO) {
+			producto.setEstado(producto.getStock() != null && producto.getStock() > 0
+					? ProductoEstadoEnum.DISPONIBLE
+					: ProductoEstadoEnum.AGOTADO);
+		} else {
+			producto.setEstado(ProductoEstadoEnum.INACTIVO);
+		}
+		return repositorio.save(producto);
+	}
+
 	public List<Producto> listar() {
-		return repositorio.findAll();
+		return repositorio.findAllByOrderByIdProductoAsc();
+	}
+
+	public List<Producto> listarDisponibles() {
+		return repositorio.findByEstadoAndStockGreaterThanOrderByIdProductoAsc(ProductoEstadoEnum.DISPONIBLE, 0);
 	}
 
 	@Transactional
@@ -34,10 +53,17 @@ public class ProductoService {
 			throw new OperacionException("El stock no puede ser negativo");
 		if (producto.getNombre() == null || producto.getNombre().isBlank() || producto.getPrecioUnitario() == null
 				|| producto.getPrecioUnitario().signum() < 0 || producto.getStockMinimo() == null
-				|| producto.getStockMinimo() < 0 || producto.getIdCategoria() == null || producto.getEstado() == null)
+				|| producto.getStockMinimo() < 0 || producto.getIdCategoria() == null)
 			throw new OperacionException("Datos incompletos");
-		if (producto.getEstado() != ProductoEstadoEnum.INACTIVO)
+		if (producto.getPrecioCaja() != null && producto.getUnidadesPorCaja() == null
+				|| producto.getPrecioCaja() == null && producto.getUnidadesPorCaja() != null)
+			throw new OperacionException("Precio por caja y unidades por caja deben completarse juntos");
+		if (producto.getEstado() == null) {
+			producto.setEstado(ProductoEstadoEnum.DISPONIBLE);
+		}
+		if (producto.getEstado() != ProductoEstadoEnum.INACTIVO) {
 			producto.setEstado(producto.getStock() == 0 ? ProductoEstadoEnum.AGOTADO : ProductoEstadoEnum.DISPONIBLE);
+		}
 		return repositorio.save(producto);
 	}
 
