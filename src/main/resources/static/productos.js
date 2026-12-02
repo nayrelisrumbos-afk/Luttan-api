@@ -5,6 +5,17 @@
     const ruta = location.pathname.split('/').filter(Boolean);
     const pagina = ruta.at(-2) || 'principal';
     const rol = ruta.at(-3) || 'principal';
+    const avisar = (mensaje, tipo = 'success', titulo = 'Luttan Donuts') => {
+        if (window.Swal) {
+            return Swal.fire({
+                icon: tipo,
+                title: titulo,
+                text: mensaje,
+                confirmButtonText: 'Aceptar'
+            });
+        }
+        alert(mensaje);
+    };
 
     const dinero = n => '$' + Number(n || 0).toLocaleString('es-CO');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -75,7 +86,7 @@
             document.querySelectorAll('.cart-count').forEach(c => { c.textContent = carrito.totalItems ?? 0; });
             return true;
         } catch (err) {
-            alert(err.message);
+            await avisar(err.message, 'error', 'No se pudo agregar');
             return false;
         }
     }
@@ -158,7 +169,7 @@
                 a.addEventListener('click', async e => {
                     e.preventDefault();
                     if (await agregarAlCarrito(a.dataset.agregar, 1)) {
-                        alert('Producto agregado al pedido.');
+                        await avisar('Producto agregado al pedido.', 'success', '¡Listo!');
                     }
                 });
             });
@@ -338,6 +349,14 @@
             e.preventDefault();
             if (!form.reportValidity()) return;
             const metodo = form.querySelector('input[name="store-payment"]:checked')?.value || 'Pago contra entrega';
+
+
+
+
+            /*arreglar los pedidos los anuncios y alertas*/
+
+
+
             try {
                 const res = await api('/api/pedidos/checkout', {
                     method: 'POST',
@@ -351,13 +370,18 @@
                         metodo_pago: metodo
                     })
                 });
-                alert(`Pedido #${res.idPedido} registrado correctamente en MySQL.`);
+                await avisar(`Pedido #${res.idPedido} registrado correctamente `, 'success', '¡Pedido confirmado!');
                 location.href = form.action;
             } catch (err) {
-                alert(err.message);
+                await avisar(err.message, 'error', 'Revisa tu pedido');
                 await renderCarrito();
             }
         });
+
+
+
+
+
 
         actualizarCamposEntrega();
         await renderCarrito();
