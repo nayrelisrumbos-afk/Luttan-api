@@ -16,7 +16,6 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -50,25 +49,16 @@ public class OperacionesApiController {
 			throw new OperacionException("Agrega productos al pedido antes de confirmar.");
 		}
 		List<PedidoService.ItemSolicitud> items = carrito.entrySet().stream()
-				.map(e -> new PedidoService.ItemSolicitud(e.getKey(), e.getValue()))
-				.toList();
+				.map(e -> new PedidoService.ItemSolicitud(e.getKey(), e.getValue())).toList();
 
 		PedidoTipoPedidoEnum tipo = parsearTipoPedido(texto(body.get("tipo_pedido")));
 		PagoMetodoPagoEnum metodo = parsearMetodoPago(texto(body.get("metodo_pago")));
 		Integer idMesa = enteroOpcional(body.get("idMesa"));
 
-		Pedido pedido = pedidoService.registrarPedido(new PedidoService.SolicitudPedido(
-				tipo,
-				null,
-				texto(body.get("nombre")),
-				texto(body.get("telefono")),
-				texto(body.get("direccion")),
-				texto(body.get("referencia_direccion")),
-				idMesa,
-				metodo,
-				obtenerUsuarioSesionOAdmin(session),
-				"Pedido web cliente",
-				items));
+		Pedido pedido = pedidoService.registrarPedido(
+				new PedidoService.SolicitudPedido(tipo, null, texto(body.get("nombre")), texto(body.get("telefono")),
+						texto(body.get("direccion")), texto(body.get("referencia_direccion")), idMesa, metodo,
+						obtenerUsuarioSesionOAdmin(session), "Pedido web cliente", items));
 
 		carrito.clear();
 		return Map.of("ok", true, "idPedido", pedido.getIdPedido(), "total", pedido.getTotal());
@@ -98,9 +88,12 @@ public class OperacionesApiController {
 			LocalDate f = p.getFecha().toLocalDate();
 			boolean activo = p.getEstado() != PedidoEstadoEnum.CANCELADO;
 			if (activo) {
-				if (f.equals(hoy)) totalDia = totalDia.add(p.getTotal());
-				if (!f.isBefore(inicioSemana)) totalSemana = totalSemana.add(p.getTotal());
-				if (!f.isBefore(inicioMes)) totalMes = totalMes.add(p.getTotal());
+				if (f.equals(hoy))
+					totalDia = totalDia.add(p.getTotal());
+				if (!f.isBefore(inicioSemana))
+					totalSemana = totalSemana.add(p.getTotal());
+				if (!f.isBefore(inicioMes))
+					totalMes = totalMes.add(p.getTotal());
 			}
 			List<DetallePedido> dets = mapaDetalles.getOrDefault(p.getIdPedido(), List.of());
 			int cantidadItems = dets.stream().mapToInt(DetallePedido::getCantidad).sum();
@@ -139,18 +132,10 @@ public class OperacionesApiController {
 		PagoMetodoPagoEnum metodo = parsearMetodoPago(texto(body.get("payment")));
 		Integer idMesa = enteroOpcional(body.get("idMesa"));
 
-		Pedido pedido = pedidoService.registrarPedido(new PedidoService.SolicitudPedido(
-				tipo,
-				idCliente,
-				null,
-				texto(body.get("telefono")),
-				texto(body.get("direccion")),
-				null,
-				idMesa,
-				metodo,
-				obtenerUsuarioSesionOAdmin(session),
-				"Venta POS",
-				List.of(new PedidoService.ItemSolicitud(idProducto, cantidad))));
+		Pedido pedido = pedidoService
+				.registrarPedido(new PedidoService.SolicitudPedido(tipo, idCliente, null, texto(body.get("telefono")),
+						texto(body.get("direccion")), null, idMesa, metodo, obtenerUsuarioSesionOAdmin(session),
+						"Venta POS", List.of(new PedidoService.ItemSolicitud(idProducto, cantidad))));
 
 		return Map.of("ok", true, "idPedido", pedido.getIdPedido(), "total", pedido.getTotal());
 	}
@@ -173,9 +158,8 @@ public class OperacionesApiController {
 
 		for (Cliente c : todos) {
 			List<Pedido> pedCliente = pedidosPorCliente.getOrDefault(c.getIdCliente(), List.of());
-			BigDecimal totalCompras = pedCliente.stream()
-					.map(Pedido::getTotal)
-					.reduce(BigDecimal.ZERO, BigDecimal::add);
+			BigDecimal totalCompras = pedCliente.stream().map(Pedido::getTotal).reduce(BigDecimal.ZERO,
+					BigDecimal::add);
 			if (c.getFechaRegistro() != null && !c.getFechaRegistro().toLocalDate().isBefore(inicioMes)) {
 				nuevosMes++;
 			}
@@ -265,9 +249,9 @@ public class OperacionesApiController {
 		c.setCorreo(correo.isEmpty() ? null : correo);
 		c.setTelefono(texto(body.get("telefono")));
 		c.setDireccion(texto(body.get("direccion")));
-		c.setTipoCliente("Corporativo".equalsIgnoreCase(texto(body.get("tipo_cliente")))
-				? ClienteTipoClienteEnum.CORPORATIVO
-				: ClienteTipoClienteEnum.NORMAL);
+		c.setTipoCliente(
+				"Corporativo".equalsIgnoreCase(texto(body.get("tipo_cliente"))) ? ClienteTipoClienteEnum.CORPORATIVO
+						: ClienteTipoClienteEnum.NORMAL);
 		c.setPuntosFidelidad(0);
 		c.setFechaRegistro(LocalDateTime.now());
 		Cliente guardado = clientes.save(c);
@@ -284,8 +268,7 @@ public class OperacionesApiController {
 				.collect(Collectors.toMap(Rol::getIdRol, Rol::getNombreRol, (a, b) -> a));
 
 		List<Usuario> todos = usuarios.findAllByOrderByIdUsuarioAsc().stream()
-				.filter(u -> !"Cliente".equalsIgnoreCase(mapaRoles.getOrDefault(u.getIdRol(), "")))
-				.toList();
+				.filter(u -> !"Cliente".equalsIgnoreCase(mapaRoles.getOrDefault(u.getIdRol(), ""))).toList();
 
 		long activos = todos.stream().filter(u -> u.getEstado() == UsuarioEstadoEnum.ACTIVO).count();
 		long inactivos = todos.size() - activos;
@@ -361,8 +344,7 @@ public class OperacionesApiController {
 		u.setUsuario(usuarioNom);
 		u.setCorreo(correo);
 		u.setIdRol(rol.getIdRol());
-		u.setEstado("Inactivo".equalsIgnoreCase(texto(body.get("estado")))
-				? UsuarioEstadoEnum.INACTIVO
+		u.setEstado("Inactivo".equalsIgnoreCase(texto(body.get("estado"))) ? UsuarioEstadoEnum.INACTIVO
 				: UsuarioEstadoEnum.ACTIVO);
 		if (!pass.isEmpty()) {
 			u.setContrasenaHash(pass);
@@ -383,8 +365,8 @@ public class OperacionesApiController {
 	@GetMapping("/gastos")
 	public Map<String, Object> listarGastos() {
 		List<Gasto> todos = gastos.findAllByOrderByFechaDesc();
-		Map<Integer, String> mapaUsuarios = usuarios.findAll().stream()
-				.collect(Collectors.toMap(Usuario::getIdUsuario, u -> u.getNombre() + " " + u.getApellido(), (a, b) -> a));
+		Map<Integer, String> mapaUsuarios = usuarios.findAll().stream().collect(
+				Collectors.toMap(Usuario::getIdUsuario, u -> u.getNombre() + " " + u.getApellido(), (a, b) -> a));
 
 		LocalDate hoy = LocalDate.now();
 		LocalDate inicioSemana = hoy.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
@@ -397,9 +379,12 @@ public class OperacionesApiController {
 
 		for (Gasto g : todos) {
 			LocalDate f = g.getFecha().toLocalDate();
-			if (f.equals(hoy)) dia = dia.add(g.getValor());
-			if (!f.isBefore(inicioSemana)) semana = semana.add(g.getValor());
-			if (!f.isBefore(inicioMes)) mes = mes.add(g.getValor());
+			if (f.equals(hoy))
+				dia = dia.add(g.getValor());
+			if (!f.isBefore(inicioSemana))
+				semana = semana.add(g.getValor());
+			if (!f.isBefore(inicioMes))
+				mes = mes.add(g.getValor());
 
 			Map<String, Object> m = new LinkedHashMap<>();
 			m.put("idGasto", g.getIdGasto());
@@ -429,7 +414,8 @@ public class OperacionesApiController {
 			throw new OperacionException("El valor del gasto debe ser mayor que cero");
 		}
 		String tipo = texto(body.get("tipo"));
-		if (tipo.isEmpty()) tipo = "Otros";
+		if (tipo.isEmpty())
+			tipo = "Otros";
 
 		LocalDateTime fecha = LocalDateTime.now();
 		String fechaStr = texto(body.get("fecha"));
@@ -534,7 +520,8 @@ public class OperacionesApiController {
 		BigDecimal[] porDia = new BigDecimal[7];
 		Arrays.fill(porDia, BigDecimal.ZERO);
 		for (Pedido p : todosPedidos) {
-			if (p.getEstado() == PedidoEstadoEnum.CANCELADO) continue;
+			if (p.getEstado() == PedidoEstadoEnum.CANCELADO)
+				continue;
 			LocalDate f = p.getFecha().toLocalDate();
 			if (!f.isBefore(lunes) && !f.isAfter(lunes.plusDays(6))) {
 				int idx = f.getDayOfWeek().getValue() - 1;
@@ -542,15 +529,19 @@ public class OperacionesApiController {
 			}
 		}
 		BigDecimal maxDia = Arrays.stream(porDia).max(BigDecimal::compareTo).orElse(BigDecimal.ZERO);
-		List<Integer> semanaPorcentajes = Arrays.stream(porDia)
-				.map(v -> maxDia.signum() == 0 ? 15 : Math.max(12, v.multiply(BigDecimal.valueOf(100)).divide(maxDia, 0, java.math.RoundingMode.HALF_UP).intValue()))
+		List<Integer> semanaPorcentajes = Arrays
+				.stream(porDia).map(
+						v -> maxDia.signum() == 0 ? 15
+								: Math.max(12,
+										v.multiply(BigDecimal.valueOf(100))
+												.divide(maxDia, 0, java.math.RoundingMode.HALF_UP).intValue()))
 				.toList();
 
 		// Distribución por categoría desde detallepedido
 		Map<Integer, Producto> mapaProd = productos.findAll().stream()
 				.collect(Collectors.toMap(Producto::getIdProducto, p -> p, (a, b) -> a));
-		Map<Integer, String> mapaCat = categorias.findAll().stream()
-				.collect(Collectors.toMap(CategoriaProducto::getIdCategoria, CategoriaProducto::getNombre, (a, b) -> a));
+		Map<Integer, String> mapaCat = categorias.findAll().stream().collect(
+				Collectors.toMap(CategoriaProducto::getIdCategoria, CategoriaProducto::getNombre, (a, b) -> a));
 		Map<String, Integer> conteoPorCat = new LinkedHashMap<>();
 		for (DetallePedido d : detallesPedido.findAll()) {
 			Producto prod = mapaProd.get(d.getIdProducto());
@@ -560,9 +551,8 @@ public class OperacionesApiController {
 		int totalUnidades = conteoPorCat.values().stream().mapToInt(Integer::intValue).sum();
 		List<Map<String, Object>> categoriasResumen = new ArrayList<>();
 		if (totalUnidades > 0) {
-			conteoPorCat.forEach((k, v) -> categoriasResumen.add(Map.of(
-					"nombre", k,
-					"porcentaje", Math.round((v * 100.0) / totalUnidades))));
+			conteoPorCat.forEach((k, v) -> categoriasResumen
+					.add(Map.of("nombre", k, "porcentaje", Math.round((v * 100.0) / totalUnidades))));
 		}
 
 		List<Map<String, Object>> recientes = todosPedidos.stream().limit(5).map(p -> {
@@ -576,10 +566,9 @@ public class OperacionesApiController {
 		}).toList();
 
 		@SuppressWarnings("unchecked")
-		List<Map<String, Object>> pocoStock = ((List<Map<String, Object>>) inventarioService.listarInventario().get("items"))
-				.stream()
-				.filter(i -> "Stock bajo".equals(i.get("estado")) || "Sin stock".equals(i.get("estado")))
-				.limit(5)
+		List<Map<String, Object>> pocoStock = ((List<Map<String, Object>>) inventarioService.listarInventario()
+				.get("items")).stream()
+				.filter(i -> "Stock bajo".equals(i.get("estado")) || "Sin stock".equals(i.get("estado"))).limit(5)
 				.toList();
 
 		Map<String, Object> res = new LinkedHashMap<>();
@@ -628,10 +617,9 @@ public class OperacionesApiController {
 		}).toList();
 
 		@SuppressWarnings("unchecked")
-		List<Map<String, Object>> pocoStock = ((List<Map<String, Object>>) inventarioService.listarInventario().get("items"))
-				.stream()
-				.filter(i -> "Stock bajo".equals(i.get("estado")) || "Sin stock".equals(i.get("estado")))
-				.limit(5)
+		List<Map<String, Object>> pocoStock = ((List<Map<String, Object>>) inventarioService.listarInventario()
+				.get("items")).stream()
+				.filter(i -> "Stock bajo".equals(i.get("estado")) || "Sin stock".equals(i.get("estado"))).limit(5)
 				.toList();
 
 		Map<String, Object> res = new LinkedHashMap<>();
@@ -646,8 +634,7 @@ public class OperacionesApiController {
 	}
 
 	@GetMapping("/reportes")
-	public Map<String, Object> reportes(
-			@RequestParam(required = false) String desde,
+	public Map<String, Object> reportes(@RequestParam(required = false) String desde,
 			@RequestParam(required = false) String hasta) {
 		LocalDate fechaDesde = desde != null && !desde.isBlank() ? LocalDate.parse(desde) : null;
 		LocalDate fechaHasta = hasta != null && !hasta.isBlank() ? LocalDate.parse(hasta) : null;
@@ -655,15 +642,14 @@ public class OperacionesApiController {
 		List<Pedido> pedidosFiltrados = pedidos.findAllByOrderByFechaDesc().stream()
 				.filter(p -> p.getEstado() != PedidoEstadoEnum.CANCELADO)
 				.filter(p -> fechaDesde == null || !p.getFecha().toLocalDate().isBefore(fechaDesde))
-				.filter(p -> fechaHasta == null || !p.getFecha().toLocalDate().isAfter(fechaHasta))
-				.toList();
+				.filter(p -> fechaHasta == null || !p.getFecha().toLocalDate().isAfter(fechaHasta)).toList();
 
 		List<Gasto> gastosFiltrados = gastos.findAllByOrderByFechaDesc().stream()
 				.filter(g -> fechaDesde == null || !g.getFecha().toLocalDate().isBefore(fechaDesde))
-				.filter(g -> fechaHasta == null || !g.getFecha().toLocalDate().isAfter(fechaHasta))
-				.toList();
+				.filter(g -> fechaHasta == null || !g.getFecha().toLocalDate().isAfter(fechaHasta)).toList();
 
-		BigDecimal totalVentas = pedidosFiltrados.stream().map(Pedido::getTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+		BigDecimal totalVentas = pedidosFiltrados.stream().map(Pedido::getTotal).reduce(BigDecimal.ZERO,
+				BigDecimal::add);
 		BigDecimal totalGastos = gastosFiltrados.stream().map(Gasto::getValor).reduce(BigDecimal.ZERO, BigDecimal::add);
 
 		List<Integer> ids = pedidosFiltrados.stream().map(Pedido::getIdPedido).toList();
@@ -678,12 +664,9 @@ public class OperacionesApiController {
 		}
 		int maxVendido = rankingMap.values().stream().max(Integer::compareTo).orElse(1);
 		List<Map<String, Object>> topProductos = rankingMap.entrySet().stream()
-				.sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
-				.limit(5)
-				.map(e -> Map.<String, Object>of(
-						"nombre", e.getKey(),
-						"unidades", e.getValue(),
-						"porcentaje", Math.max(10, Math.round((e.getValue() * 100.0) / maxVendido))))
+				.sorted(Map.Entry.<String, Integer>comparingByValue().reversed()).limit(5)
+				.map(e -> Map.<String, Object>of("nombre", e.getKey(), "unidades", e.getValue(), "porcentaje",
+						Math.max(10, Math.round((e.getValue() * 100.0) / maxVendido))))
 				.toList();
 
 		// 4 semanas del mes actual
@@ -697,8 +680,12 @@ public class OperacionesApiController {
 			}
 		}
 		BigDecimal maxSem = Arrays.stream(semanas).max(BigDecimal::compareTo).orElse(BigDecimal.ZERO);
-		List<Integer> barrasMes = Arrays.stream(semanas)
-				.map(v -> maxSem.signum() == 0 ? 15 : Math.max(12, v.multiply(BigDecimal.valueOf(100)).divide(maxSem, 0, java.math.RoundingMode.HALF_UP).intValue()))
+		List<Integer> barrasMes = Arrays
+				.stream(semanas).map(
+						v -> maxSem.signum() == 0 ? 15
+								: Math.max(12,
+										v.multiply(BigDecimal.valueOf(100))
+												.divide(maxSem, 0, java.math.RoundingMode.HALF_UP).intValue()))
 				.toList();
 
 		Map<String, Object> res = new LinkedHashMap<>();
@@ -745,21 +732,26 @@ public class OperacionesApiController {
 		if (prodsObj instanceof List<?> lista) {
 			CategoriaProducto catDefecto = categorias.findAll().stream().findFirst().orElse(null);
 			for (Object item : lista) {
-				if (!(item instanceof Map<?, ?> raw)) continue;
+				if (!(item instanceof Map<?, ?> raw))
+					continue;
 				String nombre = texto(raw.get("nombre"));
-				if (nombre.isEmpty() || productos.findByNombreIgnoreCase(nombre).isPresent()) continue;
+				if (nombre.isEmpty() || productos.findByNombreIgnoreCase(nombre).isPresent())
+					continue;
 				String catNombre = texto(raw.get("idCategoria"));
 				CategoriaProducto cat = categorias.findAll().stream()
-						.filter(c -> normalizar(c.getNombre()).equals(normalizar(catNombre)))
-						.findFirst()
+						.filter(c -> normalizar(c.getNombre()).equals(normalizar(catNombre))).findFirst()
 						.orElse(catDefecto);
-				if (cat == null) continue;
+				if (cat == null)
+					continue;
 				Producto p = new Producto();
 				p.setNombre(nombre);
 				p.setDescripcion(texto(raw.get("descripcion")));
-				p.setPrecioUnitario(new BigDecimal(String.valueOf(raw.get("precio_unitario") != null ? raw.get("precio_unitario") : 0)));
+				p.setPrecioUnitario(new BigDecimal(
+						String.valueOf(raw.get("precio_unitario") != null ? raw.get("precio_unitario") : 0)));
 				int stock = raw.get("stock") != null ? Integer.parseInt(String.valueOf(raw.get("stock"))) : 0;
-				int stockMin = raw.get("stock_minimo") != null ? Integer.parseInt(String.valueOf(raw.get("stock_minimo"))) : 3;
+				int stockMin = raw.get("stock_minimo") != null
+						? Integer.parseInt(String.valueOf(raw.get("stock_minimo")))
+						: 3;
 				p.setStock(Math.max(0, stock));
 				p.setStockMinimo(Math.max(0, stockMin));
 				p.setImagenUrl(texto(raw.get("imagen_url")));
@@ -777,15 +769,20 @@ public class OperacionesApiController {
 			Object clientesObj = datos.get("clientes");
 			if (clientesObj instanceof List<?> listaClientes) {
 				for (Object item : listaClientes) {
-					if (!(item instanceof Map<?, ?> reg)) continue;
+					if (!(item instanceof Map<?, ?> reg))
+						continue;
 					List<Map<String, Object>> campos = (List<Map<String, Object>>) reg.get("campos");
-					if (campos == null || campos.isEmpty()) continue;
+					if (campos == null || campos.isEmpty())
+						continue;
 					String nombre = texto(campos.get(0).get("valor"));
-					if (nombre.isEmpty() || clientes.findByNombreIgnoreCase(nombre).isPresent()) continue;
+					if (nombre.isEmpty() || clientes.findByNombreIgnoreCase(nombre).isPresent())
+						continue;
 					Cliente c = new Cliente();
 					c.setNombre(nombre);
-					if (campos.size() > 1) c.setCorreo(texto(campos.get(1).get("valor")));
-					if (campos.size() > 2) c.setTelefono(texto(campos.get(2).get("valor")));
+					if (campos.size() > 1)
+						c.setCorreo(texto(campos.get(1).get("valor")));
+					if (campos.size() > 2)
+						c.setTelefono(texto(campos.get(2).get("valor")));
 					c.setTipoCliente(ClienteTipoClienteEnum.NORMAL);
 					c.setPuntosFidelidad(0);
 					c.setFechaRegistro(LocalDateTime.now());
@@ -807,29 +804,32 @@ public class OperacionesApiController {
 		if (idObj instanceof Integer id && usuarios.existsById(id)) {
 			return id;
 		}
-		return usuarios.findAllByOrderByIdUsuarioAsc().stream()
-				.findFirst()
-				.map(Usuario::getIdUsuario)
-				.orElse(null);
+		return usuarios.findAllByOrderByIdUsuarioAsc().stream().findFirst().map(Usuario::getIdUsuario).orElse(null);
 	}
 
 	private PedidoTipoPedidoEnum parsearTipoPedido(String valor) {
 		String n = normalizar(valor);
-		if ("mesa".equals(n)) return PedidoTipoPedidoEnum.MESA;
-		if ("domicilio".equals(n)) return PedidoTipoPedidoEnum.DOMICILIO;
+		if ("mesa".equals(n))
+			return PedidoTipoPedidoEnum.MESA;
+		if ("domicilio".equals(n))
+			return PedidoTipoPedidoEnum.DOMICILIO;
 		return PedidoTipoPedidoEnum.LLEVAR;
 	}
 
 	private PagoMetodoPagoEnum parsearMetodoPago(String valor) {
 		String n = normalizar(valor);
-		if (n.contains("tarjeta")) return PagoMetodoPagoEnum.TARJETA;
-		if (n.contains("transferencia")) return PagoMetodoPagoEnum.TRANSFERENCIA;
-		if (n.contains("qr")) return PagoMetodoPagoEnum.QR;
+		if (n.contains("tarjeta"))
+			return PagoMetodoPagoEnum.TARJETA;
+		if (n.contains("transferencia"))
+			return PagoMetodoPagoEnum.TRANSFERENCIA;
+		if (n.contains("qr"))
+			return PagoMetodoPagoEnum.QR;
 		return PagoMetodoPagoEnum.EFECTIVO;
 	}
 
 	private String normalizar(String s) {
-		if (s == null) return "";
+		if (s == null)
+			return "";
 		return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT).trim();
 	}
 
@@ -838,7 +838,8 @@ public class OperacionesApiController {
 	}
 
 	private Integer enteroOpcional(Object v) {
-		if (v == null || String.valueOf(v).isBlank()) return null;
+		if (v == null || String.valueOf(v).isBlank())
+			return null;
 		try {
 			return Integer.valueOf(String.valueOf(v).trim());
 		} catch (NumberFormatException e) {

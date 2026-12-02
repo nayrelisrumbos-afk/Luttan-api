@@ -1,1 +1,17 @@
-<!doctype html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><title>Productos - Luttan Donuts</title></head><body><h1>Productos disponibles</h1><a href="/">Inicio</a><ul><li th:each="producto : ${productos}"><span th:text="${producto.nombre}"></span> - $<span th:text="${producto.precioUnitario}"></span> (Stock: <span th:text="${producto.stock}"></span>)</li></ul></body></html>
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="utf-8">
+	<title>Productos - Luttan Donuts</title>
+</head>
+
+<body>
+	<h1>Productos disponibles</h1><a href="/">Inicio</a>
+	<ul>
+		<li th:each="producto : ${productos}"><span th:text="${producto.nombre}"></span> - $<span
+				th:text="${producto.precioUnitario}"></span> (Stock: <span th:text="${producto.stock}"></span>)</li>
+	</ul>
+</body>
+
+</html>
