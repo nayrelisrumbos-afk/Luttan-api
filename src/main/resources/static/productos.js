@@ -5,17 +5,6 @@
     const ruta = location.pathname.split('/').filter(Boolean);
     const pagina = ruta.at(-2) || 'principal';
     const rol = ruta.at(-3) || 'principal';
-    const avisar = (mensaje, tipo = 'success', titulo = 'Luttan Donuts') => {
-        if (window.Swal) {
-            return Swal.fire({
-                icon: tipo,
-                title: titulo,
-                text: mensaje,
-                confirmButtonText: 'Aceptar'
-            });
-        }
-        alert(mensaje);
-    };
 
     const dinero = n => '$' + Number(n || 0).toLocaleString('es-CO');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -23,6 +12,8 @@
     }[c]));
     const normalizar = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const imagen = p => /^https?:\/\//i.test(p?.imagenUrl || '') ? p.imagenUrl : '/imagenes/luttan.jpeg';
+    const alertaExito = msg => window.LuttanAlert ? window.LuttanAlert.exito(msg) : Promise.resolve();
+    const alertaError = msg => window.LuttanAlert ? window.LuttanAlert.error(msg) : Promise.resolve();
 
     async function api(url, opciones = {}) {
         const resp = await fetch(url, {
@@ -86,7 +77,7 @@
             document.querySelectorAll('.cart-count').forEach(c => { c.textContent = carrito.totalItems ?? 0; });
             return true;
         } catch (err) {
-            await avisar(err.message, 'error', 'No se pudo agregar');
+            await alertaError(err.message);
             return false;
         }
     }
@@ -128,7 +119,7 @@
                         lista = lista.map(x => x.idProducto === actualizado.idProducto ? actualizado : x);
                         pintar();
                     } catch (err) {
-                        alert(err.message);
+                        await alertaError(err.message);
                     }
                 });
             });
@@ -169,7 +160,7 @@
                 a.addEventListener('click', async e => {
                     e.preventDefault();
                     if (await agregarAlCarrito(a.dataset.agregar, 1)) {
-                        await avisar('Producto agregado al pedido.', 'success', '¡Listo!');
+                        await alertaExito('Producto agregado al pedido.');
                     }
                 });
             });
@@ -314,7 +305,7 @@
                             })
                         });
                     } catch (err) {
-                        alert(err.message);
+                        await alertaError(err.message);
                     }
                     await renderCarrito();
                 });
@@ -347,16 +338,9 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             const metodo = form.querySelector('input[name="store-payment"]:checked')?.value || 'Pago contra entrega';
-
-
-
-
-            /*arreglar los pedidos los anuncios y alertas*/
-
-
-
             try {
                 const res = await api('/api/pedidos/checkout', {
                     method: 'POST',
@@ -370,18 +354,14 @@
                         metodo_pago: metodo
                     })
                 });
-                await avisar(`Pedido #${res.idPedido} registrado correctamente `, 'success', '¡Pedido confirmado!');
+                await alertaExito(`Pedido #${res.idPedido} registrado correctamente en MySQL.`);
                 location.href = form.action;
             } catch (err) {
-                await avisar(err.message, 'error', 'Revisa tu pedido');
+                delete form.dataset.enviando;
+                await alertaError(err.message);
                 await renderCarrito();
             }
         });
-
-
-
-
-
 
         actualizarCamposEntrega();
         await renderCarrito();
@@ -461,7 +441,8 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             try {
                 await api('/api/inventario/movimiento', {
                     method: 'POST',
@@ -474,7 +455,8 @@
                 });
                 location.href = form.action;
             } catch (err) {
-                alert(err.message);
+                delete form.dataset.enviando;
+                await alertaError(err.message);
             }
         });
     }

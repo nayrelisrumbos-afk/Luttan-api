@@ -29,6 +29,11 @@
         return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
     };
 
+    const alertaExito = msg => window.LuttanAlert ? window.LuttanAlert.exito(msg) : Promise.resolve();
+    const alertaError = msg => window.LuttanAlert ? window.LuttanAlert.error(msg) : Promise.resolve();
+    const alertaAviso = msg => window.LuttanAlert ? window.LuttanAlert.advertencia(msg) : Promise.resolve();
+    const pedirDato = (msg, def) => window.LuttanAlert ? window.LuttanAlert.pedirDato(msg, def) : Promise.resolve(null);
+
     async function api(url, opciones = {}) {
         const resp = await fetch(url, {
             credentials: 'same-origin',
@@ -87,7 +92,8 @@
         if (!form) return;
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             const correo = form.elements.correo?.value || form.querySelector('input[type="email"]')?.value || '';
             const contrasena = form.elements.contrasena?.value || form.querySelector('input[type="password"]')?.value || '';
             try {
@@ -97,7 +103,8 @@
                 });
                 location.href = form.getAttribute('action') || '../inicio/index.html';
             } catch (err) {
-                alert(err.message);
+                delete form.dataset.enviando;
+                await alertaError(err.message);
             }
         });
     }
@@ -108,22 +115,27 @@
         if (!form) return;
         form.addEventListener('submit', async e => {
             e.preventDefault();
+            if (form.dataset.enviando === '1') return;
             const nueva = form.elements.nueva.value;
             const confirmar = form.elements.confirmar.value;
             const mensaje = document.querySelector('#mensaje-contrasena');
+            if (mensaje) mensaje.textContent = '';
             if (nueva !== confirmar) {
-                mensaje.textContent = 'Las contraseñas no coinciden.';
+                await alertaError('Las contraseñas no coinciden.');
                 return;
             }
+            form.dataset.enviando = '1';
             try {
                 const res = await api('/api/auth/cambiar-contrasena', {
                     method: 'POST',
                     body: JSON.stringify({ nueva, confirmar, rol })
                 });
-                mensaje.textContent = res.mensaje || 'Contraseña actualizada en MySQL.';
                 form.reset();
+                await alertaExito(res.mensaje || 'Contraseña actualizada.');
             } catch (err) {
-                mensaje.textContent = err.message;
+                await alertaError(err.message);
+            } finally {
+                delete form.dataset.enviando;
             }
         });
     }
@@ -149,6 +161,8 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
+            if (form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             try {
                 const res = await api('/api/auth/perfil', {
                     method: 'PUT',
@@ -157,12 +171,14 @@
                         correo: form.elements.correo?.value || ''
                     })
                 });
-                alert('Perfil actualizado correctamente en MySQL.');
                 const h2 = document.querySelector('.profile-card h2');
                 if (h2 && res.nombreCompleto) h2.textContent = res.nombreCompleto;
                 await sincronizarUsuarioSidebar();
+                await alertaExito('Perfil actualizado correctamente.');
             } catch (err) {
-                alert(err.message);
+                await alertaError(err.message);
+            } finally {
+                delete form.dataset.enviando;
             }
         });
     }
@@ -309,7 +325,8 @@
         if (!form) return;
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             try {
                 await api('/api/clientes', {
                     method: 'POST',
@@ -321,10 +338,11 @@
                         tipo_cliente: form.elements.tipo_cliente?.value || 'Normal'
                     })
                 });
-                alert('Cliente guardado correctamente en MySQL.');
+                await alertaExito('Cliente guardado correctamente.');
                 location.href = form.getAttribute('action') || '../clientes/index.html';
             } catch (err) {
-                alert(err.message);
+                delete form.dataset.enviando;
+                await alertaError(err.message);
             }
         });
     }
@@ -428,7 +446,8 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             try {
                 const payload = {
                     nombre: form.elements.nombre?.value || '',
@@ -443,10 +462,11 @@
                     method: id ? 'PUT' : 'POST',
                     body: JSON.stringify(payload)
                 });
-                alert('Empleado guardado correctamente en MySQL.');
+                await alertaExito('Empleado guardado correctamente.');
                 location.href = form.getAttribute('action') || '../empleados/index.html';
             } catch (err) {
-                alert(err.message);
+                delete form.dataset.enviando;
+                await alertaError(err.message);
             }
         });
     }
@@ -509,7 +529,8 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             try {
                 await api('/api/gastos', {
                     method: 'POST',
@@ -521,10 +542,11 @@
                         descripcion: form.elements.descripcion?.value || ''
                     })
                 });
-                alert('Gasto registrado correctamente en MySQL.');
+                await alertaExito('Gasto registrado correctamente.');
                 location.href = form.getAttribute('action') || '../gastos/index.html';
             } catch (err) {
-                alert(err.message);
+                delete form.dataset.enviando;
+                await alertaError(err.message);
             }
         });
     }
@@ -540,8 +562,7 @@
             stats[0].textContent = dinero(d.ventasDia);
             stats[1].textContent = dinero(d.ventasSemana);
             stats[2].textContent = dinero(d.ventasMes);
-        }
-
+        
         const form = document.querySelector('form.filters');
         const inputBuscar = form?.querySelector('input[type="search"]');
         const fechas = form ? [...form.querySelectorAll('input[type="date"]')] : [];
@@ -671,7 +692,8 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             const pago = form.querySelector('input[name="payment"]:checked')?.value || 'Efectivo';
             try {
                 const res = await api('/api/ventas', {
@@ -687,10 +709,11 @@
                         telefono: form.elements.telefono?.value || ''
                     })
                 });
-                alert(`Venta #${res.idPedido} registrada correctamente en MySQL.`);
+                await alertaExito(`Venta #${res.idPedido} registrada correctamente.`);
                 location.href = form.getAttribute('action') || '../ventas/index.html';
             } catch (err) {
-                alert(err.message);
+                delete form.dataset.enviando;
+                await alertaError(err.message);
             }
         });
     }
@@ -720,7 +743,7 @@
             btnCierre.textContent = 'Abrir caja';
             btnCierre.addEventListener('click', async e => {
                 e.preventDefault();
-                const valor = prompt('Ingresa la base inicial de caja:', '200000');
+                const valor = await pedirDato('Ingresa la base inicial de caja:', '200000');
                 if (valor === null) return;
                 try {
                     await api('/api/caja/abrir', {
@@ -729,7 +752,7 @@
                     });
                     location.reload();
                 } catch (err) {
-                    alert(err.message);
+                    await alertaError(err.message);
                 }
             });
         }
@@ -775,8 +798,10 @@
 
         form.addEventListener('submit', async e => {
             e.preventDefault();
+            if (form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             if (!d.abierta) {
-                alert('La caja ya se encuentra cerrada.');
+                await alertaAviso('La caja ya se encuentra cerrada.');
                 location.href = form.getAttribute('action') || '../caja/index.html';
                 return;
             }
@@ -788,10 +813,11 @@
                         observaciones: form.elements.observaciones?.value || form.querySelector('textarea')?.value || ''
                     })
                 });
-                alert('Cierre de caja registrado correctamente en MySQL.');
+                await alertaExito('Cierre de caja registrado correctamente.');
                 location.href = form.getAttribute('action') || '../caja/index.html';
             } catch (err) {
-                alert(err.message);
+                delete form.dataset.enviando;
+                await alertaError(err.message);
             }
         });
     }
@@ -863,7 +889,8 @@
         if (!form) return;
         form.addEventListener('submit', async e => {
             e.preventDefault();
-            if (!form.reportValidity()) return;
+            if (!form.reportValidity() || form.dataset.enviando === '1') return;
+            form.dataset.enviando = '1';
             try {
                 await api('/api/mensajes', {
                     method: 'POST',
@@ -873,10 +900,12 @@
                         mensaje: form.elements.mensaje?.value || ''
                     })
                 });
-                alert('Mensaje guardado correctamente en la base de datos.');
                 form.reset();
+                await alertaExito('Mensaje guardado correctamente en la base de datos.');
             } catch (err) {
-                alert(err.message);
+                await alertaError(err.message);
+            } finally {
+                delete form.dataset.enviando;
             }
         });
     }
@@ -905,7 +934,8 @@
             else if (pagina === 'reportes') await cargarReportes();
             else if (pagina === 'nosotros') inicializarContacto();
         } catch (err) {
-            console.error('Error cargando datos de MySQL:', err);
+            console.error('Error cargando datos:', err);
         }
     });
-})();
+}
+})
