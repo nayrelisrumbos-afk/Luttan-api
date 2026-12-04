@@ -32,7 +32,7 @@
     const alertaExito = msg => window.LuttanAlert ? window.LuttanAlert.exito(msg) : Promise.resolve();
     const alertaError = msg => window.LuttanAlert ? window.LuttanAlert.error(msg) : Promise.resolve();
     const alertaAviso = msg => window.LuttanAlert ? window.LuttanAlert.advertencia(msg) : Promise.resolve();
-    const pedirDato = (msg, def) => window.LuttanAlert ? window.LuttanAlert.pedirDato(msg, def) : Promise.resolve(null);
+    const pedirDato = (msg, def, opc) => window.LuttanAlert ? window.LuttanAlert.pedirDato(msg, def, opc) : Promise.resolve(null);
 
     async function api(url, opciones = {}) {
         const resp = await fetch(url, {
@@ -74,15 +74,15 @@
             });
         });
 
-        // Actualizar fecha estática del encabezado al día actual
-        const subTopbar = document.querySelector('.topbar p');
-        if (subTopbar && subTopbar.textContent.includes('2026')) {
+        // Actualizar fecha del encabezado al día actual
+        const subTopbar = document.querySelector('[data-fecha-hoy]') || document.querySelector('.topbar p');
+        if (subTopbar && (subTopbar.hasAttribute('data-fecha-hoy') || subTopbar.textContent.includes('2026'))) {
             const hoyTexto = new Date().toLocaleDateString('es-CO', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             subTopbar.textContent = hoyTexto.charAt(0).toUpperCase() + hoyTexto.slice(1);
         }
-        const btnHoy = document.querySelector('.topbar__actions button.button--soft');
-        if (btnHoy && btnHoy.textContent.includes('Hoy:')) {
-            btnHoy.textContent = 'Hoy: ' + new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+        const badgeHoy = document.querySelector('[data-fecha-corta]') || document.querySelector('.topbar__actions button.button--soft');
+        if (badgeHoy && (badgeHoy.hasAttribute('data-fecha-corta') || badgeHoy.textContent.includes('Hoy:'))) {
+            badgeHoy.textContent = 'Hoy: ' + new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
         }
     }
 
@@ -194,7 +194,9 @@
         stats[1].querySelector('strong').textContent = dinero(d.gastosHoy);
         stats[1].querySelector('small').textContent = `${d.gastosHoyCount} registro(s)`;
         stats[2].querySelector('strong').textContent = dinero(d.gananciasHoy);
+        stats[2].querySelector('small').textContent = 'Neto del día';
         stats[3].querySelector('strong').textContent = String(d.pedidosHoy ?? 0);
+        stats[3].querySelector('small').textContent = 'Registrados hoy';
 
         const barras = document.querySelectorAll('#dashboard .bar-chart i');
         (d.semanaPorcentajes || []).forEach((pct, idx) => {
@@ -205,10 +207,27 @@
         });
 
         const legend = document.querySelector('#dashboard .legend');
-        if (legend && Array.isArray(d.categoriasResumen) && d.categoriasResumen.length) {
-            legend.innerHTML = d.categoriasResumen.slice(0, 4).map(c =>
-                `<li>${esc(c.nombre)}<strong>${c.porcentaje}%</strong></li>`
-            ).join('');
+        const donut = document.querySelector('#dashboard .donut-chart');
+        if (legend) {
+            if (Array.isArray(d.categoriasResumen) && d.categoriasResumen.length) {
+                const top4 = d.categoriasResumen.slice(0, 4);
+                legend.innerHTML = top4.map(c =>
+                    `<li>${esc(c.nombre)}<strong>${c.porcentaje}%</strong></li>`
+                ).join('');
+                if (donut) {
+                    const colores = ['var(--pink-dark)', 'var(--orange)', 'var(--yellow)', 'var(--green)'];
+                    let acum = 0;
+                    const tramos = top4.map((c, i) => {
+                        const ini = acum;
+                        acum = Math.min(100, acum + Number(c.porcentaje || 0));
+                        return `${colores[i % colores.length]} ${ini}% ${i === top4.length - 1 ? 100 : acum}%`;
+                    });
+                    donut.style.background = `conic-gradient(${tramos.join(', ')})`;
+                }
+            } else {
+                legend.innerHTML = '<li>Sin ventas aún<strong>0%</strong></li>';
+                if (donut) donut.style.background = 'var(--pink-light)';
+            }
         }
 
         const listas = document.querySelectorAll('#dashboard .activity-list');
@@ -562,7 +581,8 @@
             stats[0].textContent = dinero(d.ventasDia);
             stats[1].textContent = dinero(d.ventasSemana);
             stats[2].textContent = dinero(d.ventasMes);
-        
+        }
+
         const form = document.querySelector('form.filters');
         const inputBuscar = form?.querySelector('input[type="search"]');
         const fechas = form ? [...form.querySelectorAll('input[type="date"]')] : [];
@@ -594,7 +614,7 @@
                         <td>${v.cantidadItems} items</td>
                         <td>${dinero(v.total)}</td>
                         <td><span class="pill ${pill}">${esc(v.estado)}</span></td>
-                        <td><a class="table-link" href="${link}">Ver detalle</a></td>
+                        <td><button type="button" class="table-link" style="border:0;cursor:pointer" data-ver-venta="${v.idPedido}">Ver detalle</button></td>
                     </tr>`;
                 }
                 return `<tr>
@@ -605,13 +625,71 @@
                     <td><span class="pill ${pill}">${esc(v.estado)}</span></td>
                     <td><a class="table-link" href="${link}">Ver detalle</a></td>
                 </tr>`;
-            }).join('') || '<tr><td colspan="7">No hay ventas registradas aún.</td></tr>';
+            }).join('') || `<tr><td colspan="${esAdmin ? 7 : 6}">No hay ventas registradas aún.</td></tr>`;
         };
 
         form?.addEventListener('submit', e => { e.preventDefault(); pintar(); });
         inputBuscar?.addEventListener('input', pintar);
         fechas.forEach(f => f.addEventListener('change', pintar));
         pintar();
+
+        if (esAdmin && !tbody.dataset.detalleVentaBound) {
+            tbody.dataset.detalleVentaBound = '1';
+            tbody.addEventListener('click', e => {
+                const btn = e.target.closest('[data-ver-venta]');
+                if (!btn) return;
+                const v = (d.ventas || []).find(item => Number(item.idPedido) === Number(btn.dataset.verVenta));
+                if (!v) return;
+
+                window.LuttanAlert?.asegurarEstilos?.();
+
+                const itemsHtml = (v.items && v.items.length)
+                    ? v.items.map(it => `<li style="margin-bottom:4px">${esc(it.nombre || 'Producto')} × ${it.cantidad} (${dinero(it.precio)}) — <b>${dinero(it.subtotal)}</b></li>`).join('')
+                    : `<li>${v.cantidadItems || 0} item(s)</li>`;
+
+                const entregaHtml = v.tipoPedido === 'Mesa'
+                    ? `<p style="margin:0 0 6px"><b>Mesa:</b> ${v.mesa ? `Mesa ${esc(v.mesa)}` : (v.idMesa ? esc(v.idMesa) : 'No asignada')}</p>`
+                    : v.tipoPedido === 'Domicilio'
+                        ? `<p style="margin:0 0 6px"><b>Dirección:</b> ${esc(v.direccion || 'No registrada')}${v.referencia ? ` (${esc(v.referencia)})` : ''}</p>
+                           <p style="margin:0 0 6px"><b>Teléfono:</b> ${esc(v.telefono || 'No registrado')}</p>`
+                        : '';
+                const pagoHtml = v.metodoPago ? `<p style="margin:0 0 6px"><b>Método de pago:</b> ${esc(v.metodoPago)}</p>` : '';
+                const obsHtml = v.observaciones ? `<p style="margin:0 0 6px"><b>Observaciones:</b> ${esc(v.observaciones)}</p>` : '';
+
+                const backdrop = document.createElement('div');
+                backdrop.className = 'luttan-modal-backdrop';
+                backdrop.innerHTML = `
+                    <div class="luttan-modal" role="dialog" aria-modal="true" style="width:min(470px,100%)">
+                        <div class="luttan-modal__head">
+                            <h2 class="luttan-modal__title">Detalle de venta ${esc(v.numero)}</h2>
+                        </div>
+                        <div style="font-size:.88rem;line-height:1.55;text-align:left">
+                            <p style="margin:0 0 6px"><b>Cliente:</b> ${esc(v.cliente || 'Cliente mostrador')}</p>
+                            <p style="margin:0 0 6px"><b>Fecha:</b> ${fechaHora(v.fecha)} · <b>Estado:</b> ${esc(v.estado)}</p>
+                            <p style="margin:0 0 6px"><b>Tipo de pedido:</b> ${esc(v.tipoPedido || 'Llevar')}</p>
+                            ${entregaHtml}${pagoHtml}${obsHtml}
+                            <hr style="margin:10px 0;border:0;border-top:1px solid var(--border)">
+                            <p style="margin:0 0 6px"><b>Detalle de productos:</b></p>
+                            <ul style="margin:0 0 10px 18px;padding:0">${itemsHtml}</ul>
+                            <p style="margin:0;font-size:1rem;color:var(--pink-dark)"><b>Total: ${dinero(v.total)}</b></p>
+                        </div>
+                        <div class="luttan-modal__actions">
+                            <button type="button" class="luttan-modal__btn luttan-modal__btn--confirm" data-cerrar-modal>Cerrar</button>
+                        </div>
+                    </div>`;
+                document.body.appendChild(backdrop);
+
+                const cerrar = () => {
+                    document.removeEventListener('keydown', onEsc);
+                    backdrop.classList.add('is-leaving');
+                    setTimeout(() => backdrop.remove(), 160);
+                };
+                const onEsc = ev => { if (ev.key === 'Escape') cerrar(); };
+                document.addEventListener('keydown', onEsc);
+                backdrop.querySelector('[data-cerrar-modal]')?.addEventListener('click', cerrar);
+                backdrop.addEventListener('click', ev => { if (ev.target === backdrop) cerrar(); });
+            });
+        }
     }
 
     // Nueva venta POS (/empleado/nueva-venta/index.html)
@@ -738,23 +816,44 @@
                 : '● Caja cerrada actualmente';
         }
 
-        const btnCierre = document.querySelector('.topbar a.button');
-        if (btnCierre && !d.abierta) {
-            btnCierre.textContent = 'Abrir caja';
-            btnCierre.addEventListener('click', async e => {
-                e.preventDefault();
-                const valor = await pedirDato('Ingresa la base inicial de caja:', '200000');
-                if (valor === null) return;
-                try {
-                    await api('/api/caja/abrir', {
-                        method: 'POST',
-                        body: JSON.stringify({ dineroBase: Number(valor || 0) })
-                    });
-                    location.reload();
-                } catch (err) {
-                    await alertaError(err.message);
-                }
+        const abrirInicioCaja = async () => {
+            const mensajeBase = d.abierta
+                ? 'Ingresa la base inicial para el inicio de caja (si ya hay movimientos se cerrará el turno anterior y se abrirá uno nuevo):'
+                : 'Ingresa la base inicial de caja:';
+            const valor = await pedirDato(mensajeBase, String(d.dineroBase || 200000), {
+                titulo: 'Inicio de caja',
+                tipoInput: 'number'
             });
+            if (valor === null) return;
+            const monto = Number(valor);
+            if (Number.isNaN(monto) || monto < 0) {
+                await alertaError('Ingresa un valor válido mayor o igual a cero.');
+                return;
+            }
+            try {
+                await api('/api/caja/abrir', {
+                    method: 'POST',
+                    body: JSON.stringify({ dineroBase: monto })
+                });
+                await alertaExito('Inicio de caja registrado correctamente.');
+                location.reload();
+            } catch (err) {
+                await alertaError(err.message);
+            }
+        };
+
+        const btnInicio = document.querySelector('[data-abrir-caja]');
+        if (btnInicio) {
+            btnInicio.addEventListener('click', abrirInicioCaja);
+        } else {
+            const btnCierre = document.querySelector('.topbar a.button');
+            if (btnCierre && !d.abierta) {
+                btnCierre.textContent = 'Inicio de caja';
+                btnCierre.addEventListener('click', async e => {
+                    e.preventDefault();
+                    await abrirInicioCaja();
+                });
+            }
         }
 
         tbody.innerHTML = (d.movimientos || []).map(m => {
@@ -866,17 +965,30 @@
             if (!b.textContent.includes('CSV')) return;
             b.type = 'button';
             b.addEventListener('click', async () => {
-                const [ventasRes, gastosRes] = await Promise.all([api('/api/ventas'), api('/api/gastos')]);
-                const filas = [['Tipo', 'Fecha', 'Detalle', 'Valor', 'Estado']];
-                (ventasRes.ventas || []).forEach(v => filas.push(['Venta', fechaCorta(v.fecha), `${v.numero} - ${v.cliente}`, v.total, v.estado]));
-                (gastosRes.gastos || []).forEach(g => filas.push(['Gasto', fechaCorta(g.fecha), `${g.concepto} (${g.tipo})`, g.valor, g.responsable]));
-                const csv = '\ufeff' + filas.map(f => f.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
-                const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'reporte-luttan-mysql.csv';
-                a.click();
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                try {
+                    const [ventasRes, gastosRes] = await Promise.all([api('/api/ventas'), api('/api/gastos')]);
+                    const fDesde = fechas[0]?.value || '';
+                    const fHasta = fechas[1]?.value || '';
+                    const enRango = iso => {
+                        const fIso = String(iso || '').slice(0, 10);
+                        return (!fDesde || fIso >= fDesde) && (!fHasta || fIso <= fHasta);
+                    };
+                    const filas = [['Tipo', 'Fecha', 'Detalle', 'Valor', 'Estado']];
+                    (ventasRes.ventas || []).filter(v => enRango(v.fecha))
+                        .forEach(v => filas.push(['Venta', fechaCorta(v.fecha), `${v.numero} - ${v.cliente}`, v.total, v.estado]));
+                    (gastosRes.gastos || []).filter(g => enRango(g.fecha))
+                        .forEach(g => filas.push(['Gasto', fechaCorta(g.fecha), `${g.concepto} (${g.tipo})`, g.valor, g.responsable]));
+                    const csv = '\ufeff' + filas.map(f => f.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\r\n');
+                    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'reporte-luttan.csv';
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    await alertaExito('Reporte CSV descargado.');
+                } catch (err) {
+                    await alertaError(err.message);
+                }
             });
         });
 
@@ -935,7 +1047,7 @@
             else if (pagina === 'nosotros') inicializarContacto();
         } catch (err) {
             console.error('Error cargando datos:', err);
+            if (rol === 'administrador') await alertaError(err.message);
         }
     });
-}
-})
+})();

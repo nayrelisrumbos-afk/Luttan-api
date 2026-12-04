@@ -115,21 +115,29 @@
 <div class="page__content">
 <article class="panel form-card">
 <form action="../empleados/index.html" class="form-stack" method="post">
+<div class="form-grid">
 <label class="field">
-         Nombre completo
+         Nombre
          <input name="nombre" required=""/>
+</label>
+<label class="field">
+         Apellido
+         <input name="apellido" required="" type="text"/>
+</label>
+</div>
+<div class="form-grid">
+<label class="field">
+         Usuario
+         <input name="usuario" required="" type="text"/>
 </label>
 <label class="field">
          Correo electrónico
          <input name="correo" required="" type="email"/>
 </label>
+</div>
 <label class="field">
-         Teléfono
-         <input name="telefono" type="tel"/>
-</label>
-<label class="field">
-         Contraseña temporal
-         <input name="contrasena" type="password"/>
+         Contraseña (opcional al editar)
+         <input name="contrasena" placeholder="Dejar vacío para conservar la actual" type="password"/>
 </label>
 <div class="form-grid">
 <label class="field">
@@ -148,7 +156,7 @@
 </select>
 </label>
 </div>
-<label class="field">Apellido<input name="apellido" required="" type="text"/></label><label class="field">Usuario<input name="usuario" required="" type="text"/></label><button class="button">
+<button class="button" type="submit">
          Guardar empleado
         </button>
 </form>

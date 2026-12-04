@@ -129,7 +129,7 @@ public class AuthApiController {
 		Usuario u = resolverUsuarioActivo(session, "empleado".equalsIgnoreCase(rol) ? "Empleado" : "Administrador");
 		u.setContrasenaHash(nueva);
 		usuarios.save(u);
-		return Map.of("ok", true, "mensaje", "Contraseña actualizada correctamente en MySQL.");
+		return Map.of("ok", true, "mensaje", "Contraseña actualizada correctamente.");
 	}
 
 	private Usuario resolverUsuarioActivo(HttpSession session, String rolDefecto) {

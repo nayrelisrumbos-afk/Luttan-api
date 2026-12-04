@@ -424,6 +424,10 @@
             const input = document.createElement('input');
             input.className = 'luttan-modal__input';
             input.type = opciones.tipoInput || 'text';
+            if (input.type === 'number') {
+                input.min = '0';
+                input.step = '0.01';
+            }
             input.value = String(valorInicial ?? '');
             input.required = true;
 
@@ -480,6 +484,7 @@
     }
 
     window.LuttanAlert = {
+        asegurarEstilos,
         mostrar,
         exito: (msg, opc) => mostrar(msg, 'exito', opc),
         error: (msg, opc) => mostrar(msg, 'error', opc),

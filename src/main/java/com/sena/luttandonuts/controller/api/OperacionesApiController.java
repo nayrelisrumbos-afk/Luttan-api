@@ -36,6 +36,9 @@ public class OperacionesApiController {
 	private final CategoriaProductoRepository categorias;
 	private final ProductoRepository productos;
 	private final MensajeContactoRepository mensajes;
+	private final PagoRepository pagos;
+	private final DomicilioRepository domicilios;
+	private final MesaRepository mesas;
 
 	// =========================================================================
 	// 1. CHECKOUT TIENDA Y VENTAS POS
@@ -69,6 +72,14 @@ public class OperacionesApiController {
 		List<Pedido> todos = pedidos.findAllByOrderByFechaDesc();
 		Map<Integer, Cliente> mapaClientes = clientes.findAll().stream()
 				.collect(Collectors.toMap(Cliente::getIdCliente, c -> c, (a, b) -> a));
+		Map<Integer, String> nombresProd = productos.findAll().stream()
+				.collect(Collectors.toMap(Producto::getIdProducto, Producto::getNombre, (a, b) -> a));
+		Map<Integer, Integer> numerosMesa = mesas.findAll().stream()
+				.collect(Collectors.toMap(Mesa::getIdMesa, Mesa::getNumero, (a, b) -> a));
+		Map<Integer, Pago> mapaPagos = pagos.findAll().stream()
+				.collect(Collectors.toMap(Pago::getIdPedido, p -> p, (a, b) -> b));
+		Map<Integer, Domicilio> mapaDomicilios = domicilios.findAll().stream()
+				.collect(Collectors.toMap(Domicilio::getIdPedido, d -> d, (a, b) -> b));
 
 		List<Integer> ids = todos.stream().map(Pedido::getIdPedido).toList();
 		Map<Integer, List<DetallePedido>> mapaDetalles = ids.isEmpty() ? Map.of()
@@ -98,17 +109,38 @@ public class OperacionesApiController {
 			List<DetallePedido> dets = mapaDetalles.getOrDefault(p.getIdPedido(), List.of());
 			int cantidadItems = dets.stream().mapToInt(DetallePedido::getCantidad).sum();
 			Cliente cli = p.getIdCliente() != null ? mapaClientes.get(p.getIdCliente()) : null;
+			Pago pago = mapaPagos.get(p.getIdPedido());
+			Domicilio dom = mapaDomicilios.get(p.getIdPedido());
+
+			List<Map<String, Object>> itemsDetalle = new ArrayList<>();
+			for (DetallePedido dItem : dets) {
+				Map<String, Object> itemMap = new LinkedHashMap<>();
+				itemMap.put("idProducto", dItem.getIdProducto());
+				itemMap.put("nombre", nombresProd.getOrDefault(dItem.getIdProducto(), "Producto"));
+				itemMap.put("cantidad", dItem.getCantidad());
+				itemMap.put("precio", dItem.getPrecio());
+				itemMap.put("subtotal", dItem.getSubtotal());
+				itemsDetalle.add(itemMap);
+			}
 
 			Map<String, Object> row = new LinkedHashMap<>();
 			row.put("idPedido", p.getIdPedido());
 			row.put("numero", "#V-" + String.format("%04d", p.getIdPedido()));
 			row.put("idCliente", p.getIdCliente());
-			row.put("cliente", cli != null ? cli.getNombre() : "Cliente mostrador");
+			row.put("cliente", cli != null ? cli.getNombre() : (dom != null && dom.getDestinatario() != null && !dom.getDestinatario().isBlank() ? dom.getDestinatario() : "Cliente mostrador"));
 			row.put("fecha", p.getFecha());
 			row.put("cantidadItems", cantidadItems);
 			row.put("tipoPedido", p.getTipoPedido().valor);
+			row.put("idMesa", p.getIdMesa());
+			row.put("mesa", p.getIdMesa() != null ? numerosMesa.get(p.getIdMesa()) : null);
+			row.put("metodoPago", pago != null && pago.getMetodoPago() != null ? pago.getMetodoPago().valor : "Efectivo");
+			row.put("direccion", dom != null ? dom.getDireccion() : null);
+			row.put("referencia", dom != null ? dom.getReferenciaDireccion() : null);
+			row.put("telefono", dom != null ? dom.getTelefono() : (cli != null ? cli.getTelefono() : null));
+			row.put("observaciones", p.getObservaciones() != null ? p.getObservaciones() : "");
 			row.put("total", p.getTotal());
 			row.put("estado", p.getEstado().valor);
+			row.put("items", itemsDetalle);
 			lista.add(row);
 		}
 

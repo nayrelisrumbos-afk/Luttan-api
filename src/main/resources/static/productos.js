@@ -51,12 +51,6 @@
         localStorage.setItem('luttan_migrado_mysql', '1');
     }
 
-    function actualizarAvisoConexion() {
-        document.querySelectorAll('.aviso-demo').forEach(el => {
-            el.textContent = 'Conectado a MySQL · Datos persistentes en base de datos.';
-        });
-    }
-
     async function actualizarContadorCarrito() {
         const contadores = document.querySelectorAll('.cart-count');
         if (!contadores.length) return;
@@ -86,6 +80,13 @@
     async function cargarProductosAdmin() {
         const grid = document.querySelector('.product-grid');
         if (!grid) return;
+        const flashEl = document.getElementById('flash-mensaje');
+        const flash = flashEl?.textContent?.trim();
+        if (flash) {
+            flashEl.remove();
+            if (/no se pudo|error/i.test(flash)) alertaError(flash);
+            else alertaExito(flash);
+        }
         const inputBuscar = document.querySelector('input[type="search"]');
         let lista = await api('/api/productos');
 
@@ -118,6 +119,7 @@
                         const actualizado = await api(`/api/productos/${btn.dataset.estado}/estado`, { method: 'PATCH' });
                         lista = lista.map(x => x.idProducto === actualizado.idProducto ? actualizado : x);
                         pintar();
+                        await alertaExito(`Producto "${actualizado.nombre}" actualizado a ${actualizado.estado}.`);
                     } catch (err) {
                         await alertaError(err.message);
                     }
@@ -233,6 +235,7 @@
             e.preventDefault();
             const cantidad = Number(inputCant?.value || 1);
             if (await agregarAlCarrito(producto.idProducto, cantidad)) {
+                await alertaExito('Inventario actualizado correctamente.');
                 location.href = form.action;
             }
         });
@@ -354,7 +357,8 @@
                         metodo_pago: metodo
                     })
                 });
-                await alertaExito(`Pedido #${res.idPedido} registrado correctamente en MySQL.`);
+                await alertaExito(`Pedido #${res.idPedido} registrado correctamente.`);
+                await alertaExito('Inventario actualizado correctamente.');
                 location.href = form.action;
             } catch (err) {
                 delete form.dataset.enviando;
@@ -453,6 +457,7 @@
                         observaciones: form.elements.observaciones?.value || ''
                     })
                 });
+                await alertaExito('Inventario actualizado correctamente.');
                 location.href = form.action;
             } catch (err) {
                 delete form.dataset.enviando;
@@ -462,7 +467,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-        actualizarAvisoConexion();
         await migrarLocalStorageSiExiste();
         await actualizarContadorCarrito();
 
@@ -475,6 +479,7 @@
             if (pagina === 'actualizar-inventario') await cargarActualizarInventario();
         } catch (err) {
             console.error('Error inicializando vista:', err);
+            if (rol === 'administrador') await alertaError(err.message);
         }
     });
 })();
