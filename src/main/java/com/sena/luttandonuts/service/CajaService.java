@@ -85,14 +85,31 @@ public class CajaService {
 
 	@Transactional
 	public Caja abrirCaja(BigDecimal dineroBase, Integer idUsuario) {
-		if (cajas.findFirstByEstadoOrderByFechaAperturaDesc(CajaEstadoEnum.ABIERTA).isPresent()) {
-			throw new OperacionException("Ya existe una caja abierta");
+		if (dineroBase != null && dineroBase.signum() < 0) {
+			throw new OperacionException("La base inicial no puede ser negativa");
 		}
-		BigDecimal base = dineroBase != null && dineroBase.signum() >= 0 ? dineroBase : BigDecimal.ZERO;
+		BigDecimal base = dineroBase != null ? dineroBase : BigDecimal.ZERO;
 		Integer usuarioId = idUsuario != null ? idUsuario
 				: usuarios.findAllByOrderByIdUsuarioAsc().stream().findFirst()
 						.map(Usuario::getIdUsuario)
 						.orElseThrow(() -> new OperacionException("No hay usuario disponible para abrir caja"));
+
+		Optional<Caja> abiertaOpt = cajas.findFirstByEstadoOrderByFechaAperturaDesc(CajaEstadoEnum.ABIERTA);
+		if (abiertaOpt.isPresent()) {
+			Caja abierta = abiertaOpt.get();
+			if (abierta.getTotalIngresos().signum() == 0 && abierta.getTotalEgresos().signum() == 0) {
+				abierta.setDineroBase(base);
+				abierta.setFechaApertura(LocalDateTime.now());
+				abierta.setIdUsuario(usuarioId);
+				return cajas.save(abierta);
+			}
+			BigDecimal esperado = abierta.getDineroBase().add(abierta.getTotalIngresos()).subtract(abierta.getTotalEgresos());
+			abierta.setFechaCierre(LocalDateTime.now());
+			abierta.setTotalFinal(esperado);
+			abierta.setEstado(CajaEstadoEnum.CERRADA);
+			cajas.save(abierta);
+		}
+
 		Caja c = new Caja();
 		c.setFechaApertura(LocalDateTime.now());
 		c.setDineroBase(base);

@@ -101,7 +101,7 @@
 <section class="page admin-page" id="product-new">
 <header class="topbar">
 <div>
-<h1>
+<h1 th:text="${producto.idProducto != null ? 'Editar Producto' : 'Nuevo Producto'}">
         Nuevo Producto
        </h1>
 <p>
@@ -133,23 +133,48 @@
           <select name="idCategoria" th:field="*{idCategoria}"><option th:each="c : ${categorias}" th:text="${c.nombre}" th:value="${c.idCategoria}"></option></select>
 </label>
 </div>
+<div class="form-grid">
 <label class="field">
          Cantidad disponible
          <input min="0" name="stock" placeholder="0" required="" step="1" th:field="*{stock}" type="number"/>
 </label>
-<label class="upload-box">Imagen (URL) <input name="imagenUrl" placeholder="https://..." th:field="*{imagenUrl}" type="url"/>
+<label class="field">
+         Stock mínimo
+         <input min="0" name="stockMinimo" placeholder="0" required="" step="1" th:field="*{stockMinimo}" type="number"/>
+</label>
+</div>
+<div class="form-grid">
+<label class="field">
+         Precio por caja (opcional)
+         <input min="0" name="precioCaja" placeholder="Opcional" step="0.01" th:field="*{precioCaja}" type="number"/>
+</label>
+<label class="field">
+         Unidades por caja (opcional)
+         <input min="1" name="unidadesPorCaja" placeholder="Opcional" step="1" th:field="*{unidadesPorCaja}" type="number"/>
+</label>
+</div>
+<label class="field">
+         Estado
+         <select name="estado" th:field="*{estado}">
+<option value="DISPONIBLE">Disponible</option>
+<option value="AGOTADO">Agotado</option>
+<option value="INACTIVO">Inactivo</option>
+</select>
+</label>
+<label class="upload-box">Imagen (URL) <input name="imagenUrl" placeholder="https://..." th:field="*{imagenUrl}" type="url"/></label>
+<div class="form-actions">
+<button class="button" type="submit">
+          Guardar producto
+         </button>
 <a class="button button--soft" href="/administrador/productos/index.html">
           Cancelar
          </a>
-</label>
-<label class="field">Stock mínimo<input min="0" name="stockMinimo" required="" step="1" th:field="*{stockMinimo}" type="number"/></label><label class="field">Precio por caja (opcional)<input min="0" name="precioCaja" step="0.01" th:field="*{precioCaja}" type="number"/></label><label class="field">Unidades por caja (opcional)<input min="1" name="unidadesPorCaja" step="1" th:field="*{unidadesPorCaja}" type="number"/></label><label class="field">Estado<select name="estado" th:field="*{estado}"><option value="DISPONIBLE">Disponible</option><option value="AGOTADO">Agotado</option><option value="INACTIVO">Inactivo</option></select></label><button class="button" type="submit">
-          Guardar producto
-         </button></form>
+</div></form>
 </article>
 </div>
 </section>
 </main>
 </div>
-
+<script defer="" src="/alertas.js"></script><script defer="" src="/productos.js"></script><script defer="" src="/funciones.js"></script>
 </body>
 </html>

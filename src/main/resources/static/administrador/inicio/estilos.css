@@ -159,7 +159,7 @@ tbody tr:hover { background: #fff5fa; }
 .bar-chart i { width: 100%; max-width: 56px; height: var(--h); border-radius: 7px 7px 0 0; background: var(--pink-light); }
 .bar-chart i.active { background: var(--pink-dark); }
 .chart-labels { display: flex; justify-content: space-around; color: var(--muted); font-size: .68rem; }
-.donut-chart { display: grid; width: 130px; height: 130px; place-items: center; margin: 0 auto 16px; border-radius: 50%; background: conic-gradient(var(--pink-dark) 0 42%, var(--orange) 42% 70%, var(--yellow) 70% 88%, var(--green) 88%); }
+.donut-chart { position: relative; display: grid; width: 130px; height: 130px; place-items: center; margin: 0 auto 16px; border-radius: 50%; background: conic-gradient(var(--pink-dark) 0 42%, var(--orange) 42% 70%, var(--yellow) 70% 88%, var(--green) 88%); }
 .donut-chart::before { position: absolute; width: 76px; height: 76px; border-radius: 50%; background: #fff; content: ""; }
 .donut-chart span { z-index: 1; text-align: center; font-size: .72rem; font-weight: 800; }
 .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 18px; font-size: .72rem; }
